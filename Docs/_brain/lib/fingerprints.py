@@ -8,7 +8,7 @@ def code_hash(repo_root, relative):
     root = Path(repo_root).resolve()
     path = (root / relative).resolve()
     if not path.is_relative_to(root):
-        raise ValueError(f"Путь вне проекта: {relative}")
+        raise ValueError(f"Path outside project: {relative}")
     if not path.exists():
         return None
     digest = hashlib.sha256()
@@ -17,7 +17,7 @@ def code_hash(repo_root, relative):
         if any(part in SKIP for part in candidate.relative_to(root).parts):
             continue
         if not candidate.resolve().is_relative_to(root):
-            raise ValueError(f"Ссылка вне проекта: {candidate}")
+            raise ValueError(f"Link outside project: {candidate}")
         data = candidate.read_bytes().replace(b"\r\n", b"\n")
         name = candidate.relative_to(path).as_posix() if path.is_dir() else ""
         digest.update(name.encode("utf-8") + b"\0" + len(data).to_bytes(8, "big") + data)
@@ -29,20 +29,20 @@ def scan(docs, repo_root):
     for doc in docs:
         baseline = doc["meta"].get("verified_code") or {}
         if not isinstance(baseline, dict):
-            raise ValueError(f"verified_code должен быть mapping: {doc['rel']}")
+            raise ValueError(f"verified_code must be a mapping: {doc['rel']}")
         reasons = []
         if not doc["meta"].get("verified"):
-            reasons.append(("—", "Нет даты фактической сверки"))
+            reasons.append(("—", "No review date"))
         for relative in doc["auto"]["code"]:
             if relative not in hashes:
                 hashes[relative] = code_hash(repo_root, relative)
             current = hashes[relative]
             if current is None:
-                reasons.append((relative, "Не найден путь кода"))
+                reasons.append((relative, "Source path missing"))
             elif relative not in baseline:
-                reasons.append((relative, "Нет отпечатка сверенного кода"))
+                reasons.append((relative, "No review fingerprint"))
             elif baseline[relative] != current:
-                reasons.append((relative, "Содержимое кода изменилось после сверки"))
+                reasons.append((relative, "Source changed since review"))
         if reasons:
             report[doc["id"]] = {"title": doc["meta"]["title"], "path": doc["path"],
                                  "verified": doc["meta"].get("verified") or "—", "reasons": reasons}

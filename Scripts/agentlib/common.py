@@ -2,7 +2,20 @@ import json
 import os
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+
+
+def project_path(value):
+    if not isinstance(value, str) or not value.strip() or PureWindowsPath(value).anchor:
+        raise ValueError(f"Expected a relative project path: {value!r}")
+    parts = value.replace("\\", "/").rstrip("/").split("/")
+    if any(p in {"", ".", ".."} or any(char in p for char in ":*?") for p in parts):
+        raise ValueError(f"Invalid project path: {value!r}")
+    return "/".join(parts)
+
+
+def contains(prefix, path):
+    return path == prefix or path.startswith(prefix + "/")
 
 
 def is_template(root):
@@ -15,25 +28,29 @@ def is_template(root):
 def load(root):
     config = json.loads((Path(root) / ".agent/project.json").read_text(encoding="utf-8-sig"))
     if config.get("schema_version") != 1:
-        raise ValueError("Неподдерживаемая schema_version в .agent/project.json")
+        raise ValueError("Unsupported schema_version in .agent/project.json")
     if not isinstance(config.get("verification", {}).get("tooling_tests", False), bool):
-        raise ValueError("verification.tooling_tests: требуется bool")
+        raise ValueError("verification.tooling_tests requires a boolean")
     for group in ("fast", "full"):
         for step in config.get("verification", {}).get(group, []):
             if not isinstance(step.get("argv"), list) or not step["argv"] or not all(isinstance(x, str) for x in step["argv"]):
-                raise ValueError("Проверка требует непустой массив строк argv")
+                raise ValueError("A check needs a nonempty argv array of strings")
             if not isinstance(step.get("name"), str):
-                raise ValueError("Проверка требует имя name")
+                raise ValueError("A check needs a name")
+            if "paths" in step:
+                if not isinstance(step["paths"], list) or not step["paths"]:
+                    raise ValueError("paths must be a non-empty list")
+                step["paths"] = [project_path(p) for p in step["paths"]]
     hook = config.get("hook", {})
     if hook.get("mode", "check") not in ("off", "check"):
-        raise ValueError("hook.mode: поддерживаются off и check; sync запускается явно")
+        raise ValueError("hook.mode must be off or check. Run sync explicitly")
     for field in ("enforce", "cache"):
         if field in hook and not isinstance(hook[field], bool):
-            raise ValueError(f"hook.{field}: требуется bool")
+            raise ValueError(f"hook.{field} requires a boolean")
     for group in ("verification", "hook"):
         timeout = config.get(group, {}).get("timeout_seconds", 30)
         if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not 0 < timeout <= 1800:
-            raise ValueError(f"{group}.timeout_seconds: ожидается число от 0 до 1800")
+            raise ValueError(f"{group}.timeout_seconds must be positive and at most 1800")
     return config
 
 
@@ -41,7 +58,7 @@ def run(root, argv, timeout=120, cwd="."):
     root = Path(root).resolve()
     working = (root / cwd).resolve()
     if not working.is_dir() or not working.is_relative_to(root):
-        raise ValueError(f"Рабочий каталог вне проекта или не существует: {cwd}")
+        raise ValueError(f"Working directory outside project or missing: {cwd}")
     arguments = [part.replace("{python}", sys.executable).replace("{root}", str(root)) for part in argv]
     return subprocess.run(arguments, cwd=working, capture_output=True, text=True, encoding="utf-8", errors="replace",
                           timeout=timeout, shell=False,

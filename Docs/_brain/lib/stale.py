@@ -30,26 +30,40 @@ def scan(docs, repo_root, out_dir, link_fn):
         for args in (["diff", "--name-only", "-z"], ["diff", "--cached", "--name-only", "-z"],
                      ["ls-files", "--others", "--exclude-standard", "-z"]):
             dirty.update(path.replace("\\", "/") for path in (_git(repo_root, args) or "").split("\0") if path)
+    # Git reports files. Roll their latest dates and dirty state up to referenced folders.
+    def parents(name):
+        while "/" in name:
+            name = name.rsplit("/", 1)[0]
+            yield name
+
+    latest = {name: (stamp, name) for name, stamp in dates.items()}
+    for name, stamp in dates.items():
+        for folder in parents(name):
+            latest[folder] = max((stamp, name), latest.get(folder, ("", "")))
+    changes = {name: name for name in dirty}
+    for name in sorted(dirty):
+        for folder in parents(name):
+            changes.setdefault(folder, name)
     found, notes = {}, []
     if not valid_git or history is None:
-        notes.append("Git-история этого корня недоступна: актуальность по коммитам не установлена.")
+        notes.append("Git history unavailable for this root. Commit freshness unknown.")
     for doc in docs:
         verified = doc["meta"].get("verified")
-        refs = doc["auto"]["code"]
+        refs = [Path(p).as_posix() for p in doc["auto"]["code"]]
         missing = [p for p in refs if not os.path.exists(os.path.join(repo_root, p))]
-        changed = [p for p in refs if p in dirty]
-        newest = max((dates[p], p) for p in refs if p in dates) if any(p in dates for p in refs) else None
+        changed = [changes[p] for p in refs if p in changes]
+        newest = max((latest[p] for p in refs if p in latest), default=None)
         reason, stamp, file = None, "—", "—"
         if missing:
-            reason, file = "Не найден путь кода", missing[0]
+            reason, file = "Source path missing", missing[0]
         elif changed:
-            reason, file = "Есть незакоммиченные изменения: нужна сверка", changed[0]
+            reason, file = "Uncommitted changes require review", changed[0]
         elif not verified:
-            reason = "Нет даты фактической сверки"
+            reason = "No review date"
         elif newest and newest[0] > str(verified):
-            reason, stamp, file = "Код закоммичен позже даты сверки", *newest
-        elif refs and any(p not in dates for p in refs):
-            reason = "Недостаточно Git-истории для проверки путей"
+            reason, stamp, file = "Source committed after review", *newest
+        elif refs and any(p not in latest for p in refs):
+            reason = "Insufficient Git history for these paths"
         if reason:
             found[doc["id"]] = {"title": doc["meta"]["title"], "link": link_fn(out_dir, doc["path"]),
                                  "verified": verified or "—", "changed": stamp, "file": file, "reason": reason}

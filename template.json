@@ -2,11 +2,11 @@
   "schema_version": 1,
   "kind": "coding-agent-template",
   "template_id": "portable-agent-workspace",
-  "version": "2.0.0",
+  "version": "3.1.0",
   "files": {
     ".agent/evals/suite.json": {
       "policy": "managed",
-      "sha256": "ec57e570fb485a7c8392b186034adf011584037d9166a100e16843dc6ea2b897"
+      "sha256": "1baf1c7639a0378d3726487531277e6506144d0ca1fc82e64c6b9a2d86547f81"
     },
     ".agent/ignore.example": {
       "policy": "managed",
@@ -18,19 +18,19 @@
     },
     ".agent/workflows/adapt-project.md": {
       "policy": "managed",
-      "sha256": "52f6bfee56940c75db62dcc36c09dd46966ac2cd415b4a4e770944f87c8a7a21"
+      "sha256": "f76962fe9e0690cd6537ebca35d45924415ca16dd47f10655a125172e9afc2a5"
     },
     ".agent/workflows/document-system.md": {
       "policy": "managed",
-      "sha256": "cff6c85fd3a0e306ca396a0af134f4b3386d65a0289073ce61a930e5978c5240"
+      "sha256": "c5420645055f48f7c4a5b6a243dd5b890b0f1c2aa538d121c93bc18723652e2a"
     },
     ".agent/workflows/unity-validation.md": {
       "policy": "managed",
-      "sha256": "9846b9b18b0bcbd61b7b6d7e641537d5aee6bc8060ce48fd79f3606cc7a8bbc5"
+      "sha256": "201c0ba870dbcaa1833abb5004aa3c0d5ca8b40ad8dcb9e088d325fe466a3893"
     },
     ".agents/skills/adapt-project/SKILL.md": {
       "policy": "managed",
-      "sha256": "181ed804e4bb78ff5303feaa2ec5a02203338b36661cc515b42727bc10388438"
+      "sha256": "f452a50ec1af3890a846b13b14d4dec15f9276c584d64612e092b2b5b48b5f24"
     },
     ".agents/skills/document-system/SKILL.md": {
       "policy": "managed",
@@ -42,15 +42,15 @@
     },
     ".claude/hooks/sync-docs.py": {
       "policy": "managed",
-      "sha256": "f63232a6b7fc1ee9cad1b856dcfbae1961cbbf52d7bbf404d56fdabd8ff124b7"
+      "sha256": "663bd95397f00c5b5e2fca8838dd949b82b4cca2dae1e70a8ec8a0622efe9879"
     },
     ".claude/settings.json": {
       "policy": "seed",
-      "sha256": "0ee5778cf5e8c244b440207062736f41ed6bda122c74491e69f3c8dffbc12dbe"
+      "sha256": "ca55969ba26946202e78350a3733d3eae5d547deab92e2571d54c43af63b421f"
     },
     ".claude/skills/adapt-project/SKILL.md": {
       "policy": "managed",
-      "sha256": "181ed804e4bb78ff5303feaa2ec5a02203338b36661cc515b42727bc10388438"
+      "sha256": "f452a50ec1af3890a846b13b14d4dec15f9276c584d64612e092b2b5b48b5f24"
     },
     ".claude/skills/document-system/SKILL.md": {
       "policy": "managed",
@@ -70,47 +70,51 @@
     },
     "AGENTS.md": {
       "policy": "managed",
-      "sha256": "7ea1c785874f93c324a971e4688df3dbcddc2c787a32a990cc185f7e9b1a74f6"
+      "sha256": "209dc73e32aa0e0628d30028852b2cb8a3b81bedbae9ca4d9978f08150ac0f0a"
     },
     "CLAUDE.md": {
       "policy": "managed",
-      "sha256": "b38d35bc7b8922dae6198429ab22f099e0e6983b9faab44fa4adc2118a98a500"
+      "sha256": "8f470ae7b5eb3868c996aa60fff4e751947b8932ad0d2e1ea477049b392ac84a"
     },
     "Docs/_brain/brain.yaml": {
       "policy": "seed",
-      "sha256": "c9762d5c2b479297f7be83c4ace4a71b7156672a0138c628cf11e54d454420a7"
+      "sha256": "2b219cc85bf11dc8730bc5e00be253feecc55b985eefc7bd2e68ab90f36765cc"
     },
     "Docs/_brain/build.py": {
       "policy": "managed",
-      "sha256": "af3b9d612d78a237236853076e35da76aa41287edf2e6700e41a279fdba87a4a"
+      "sha256": "3a5816b92ed2a2544ee994f71f9b36279b3f90e57b5cdd00aaa8dfdda65b7d30"
     },
     "Docs/_brain/DATA.md": {
       "policy": "seed",
-      "sha256": "65b517cfe8771ce5e18cee533c7f49eb280fb3bfabc4049f34b83e03f93c815f"
+      "sha256": "f443898a7409ac0fbed20096bc5809fa51a7ea9ba48f96dbe817ee15ea6a1052"
     },
     "Docs/_brain/glossary.md": {
       "policy": "seed",
-      "sha256": "8bbb19bb910f102bb958aa54d55c507b6103bf9bbefdbfc6f9c6df1e02534650"
+      "sha256": "2eeb98ae27b0c22c9e18e4430df483a19658bae0b350850399d01b66eff671b4"
+    },
+    "Docs/_brain/index/context.jsonl": {
+      "policy": "seed",
+      "sha256": "7dcdfa3a0865623e2d157a85ae97902021a503cb55bca8af1f607704b85468de"
     },
     "Docs/_brain/index/symbols.tsv": {
       "policy": "seed",
-      "sha256": "bb6bd7a02a6592e47d1abf72bd85f98ece44834703c4f3224cbabe8e860832cf"
+      "sha256": "c70bf70e89a1bb7257ba25627f3f2686f4b426233d87bd2e266f05e23c60b6a2"
     },
     "Docs/_brain/lib/coverage.py": {
       "policy": "managed",
-      "sha256": "4e49b12276d0908ff82d8d219310d329005a2207261473e3e3b62b948c984ca6"
+      "sha256": "2becdad10f4b46d057e9411c7250846a49fa1ce10edd878934deff2f387c3d34"
     },
     "Docs/_brain/lib/extract.py": {
       "policy": "managed",
-      "sha256": "5fe8e4fe845257784c43ac8e090ff107ca24d984a007282eacc0eccec4e925b8"
+      "sha256": "7f48967e415d9c2db65aaf53ed560494386c3ab50163cde1365fb1a590ebe385"
     },
     "Docs/_brain/lib/fingerprints.py": {
       "policy": "managed",
-      "sha256": "db2786294493f17659f72a179d1d7a5bcbbac4db3980743f3cdbf3d127e909cf"
+      "sha256": "2af56a387a30331767875d33d6d2f0ad1f77cd595316d608dc04cd8b5de554a8"
     },
     "Docs/_brain/lib/frontmatter.py": {
       "policy": "managed",
-      "sha256": "fb00f7501f9cb8da4ccf1df050363284adec4dd9f20887134ca57b215ea2bf0c"
+      "sha256": "9aecfbf91dc6c4fd42d44676992bd26af9efad877fde9cd723d192397322910e"
     },
     "Docs/_brain/lib/links.py": {
       "policy": "managed",
@@ -118,71 +122,71 @@
     },
     "Docs/_brain/lib/render.py": {
       "policy": "managed",
-      "sha256": "4e3664591ec9f022eeab0b296c5a1ef547bcb48b2ddd9a287d1509f6491b5b9c"
+      "sha256": "3b8daaf261989281d605877aaa1e27a3b5c6f008e590a374840a42d39dffb662"
     },
     "Docs/_brain/lib/stale.py": {
       "policy": "managed",
-      "sha256": "e10540d16ee637cbc35bf0e579606ef1f3e63bee8c5327177a0262e850b31a7e"
+      "sha256": "5c9288ccea13412883c2e65ef6a0205d58073cfccf3f1d2a0cf2ed48ebefb1b4"
     },
     "Docs/_brain/lib/symbols.py": {
       "policy": "managed",
-      "sha256": "8b5b358e6e9a6d6af7db7af48cf269ac557f966deb5349617c0f966f20583fd2"
+      "sha256": "cf9ef78dd02f6b2fb6d16d400633559098260b94ef3498bcfd81ad93f25f4c81"
     },
     "Docs/_brain/playbooks/add-new-mechanic.md": {
       "policy": "managed",
-      "sha256": "b69b465ed85df24ad4812d464cde95b91c8da350732f5d71cb4e4ffe123b824f"
+      "sha256": "80e1f62f4b564381166c73a10028d084c5c7c1e926173688b39c7cc6d47ed2cf"
     },
     "Docs/_brain/playbooks/add-resource.md": {
       "policy": "managed",
-      "sha256": "12d81caa2e8f2a488fd592be3d75929ef4154a47301f2b6dd5543d57d269ef5e"
+      "sha256": "6024a605abc0eafcde0e0be8480e1df7a64d377b6ab55c99a90d0f2a60cb3aa0"
     },
     "Docs/_brain/playbooks/add-text-or-language.md": {
       "policy": "managed",
-      "sha256": "978f0ad1988d915441dd159d4f83a71ecd9cb667a10d8de4917cebc8967dc614"
+      "sha256": "ae83b9478b699988181875ce6e7b1055d127e89f3804e9a9ef03e98d35a995be"
     },
     "Docs/_brain/playbooks/document-a-mechanic.md": {
       "policy": "managed",
-      "sha256": "608921f5bd257c8aacde9a8984762a6d09e1fc176a45399f2a7e4604fc96d02e"
+      "sha256": "c005c163ad9097aa3702e8e5706f78fb529c9130435a41e7eada0f694aa42563"
     },
     "Docs/_brain/playbooks/extend-protocol.md": {
       "policy": "managed",
-      "sha256": "213972bf7d323c1a8719ac6d894c5283934533e2e8c507d48f0479ff7a54624a"
+      "sha256": "5c1d4a9d968a6748975cb0bb3452a5937e68c69a5f81d90c527f832bc2d1072c"
     },
     "Docs/_brain/README.md": {
       "policy": "managed",
-      "sha256": "352c117e5bc639c5345bf2974cfffd61aa3439714e879271ed0a70d84b0b963a"
+      "sha256": "4160073d432099157787878b35c45d2881c8bfeb1c3a436f0afe1b0d7490256e"
     },
     "Docs/_brain/registries/ConfigKeys.md": {
       "policy": "seed",
-      "sha256": "45b7b136b824933c09448461d5840c6a4bc5d0e103f145061ca627784479fa82"
+      "sha256": "135e5f8ab01e24d5bcf74e582f1096f43dce591fa485e17012900dee52b3149e"
     },
     "Docs/_brain/registries/Coverage.md": {
       "policy": "seed",
-      "sha256": "6db67b9ea43f52e232981a4cfe227a1b13eecb774a17d4e52a26d9798ef9f373"
+      "sha256": "974fa2bd882bbdbc67f7fd88662f5593b2c1ed5db6ba8d38d80314a7f5267a19"
     },
     "Docs/_brain/registries/DbTables.md": {
       "policy": "seed",
-      "sha256": "3363db99d85342051e252025032c99188c34699f3c19a6c9d752152ec8505b5a"
+      "sha256": "a388dde18dbac05204dcb92fa56c5900b3f6ff13ccbc9f3c2aedacfc097ffa17"
     },
     "Docs/_brain/registries/Handlers.md": {
       "policy": "seed",
-      "sha256": "a4ed056c60d3d2e31fdb3f695e554520a2001ba8777363655aff30df60a94168"
+      "sha256": "54ea5d366d139791a75bc0fbfc36914638f419e992d848cab0292ca562002295"
     },
     "Docs/_brain/registries/Pitfalls.md": {
       "policy": "seed",
-      "sha256": "32af2176d0569f7a145d9e0da17ddf472d0b49a01c1f87f8b28db88abcf210fb"
+      "sha256": "0e0890319aed1feeb6fec0b62daa214e35ccab5a7dbf3da3e2255b100f261dfd"
     },
     "Docs/_brain/registries/ProtocolKeys.md": {
       "policy": "seed",
-      "sha256": "4e33274c39d77e1bb55fcd44e1a8cda2ff4956d1225dffed0e606d653c7ff61f"
+      "sha256": "903b504ec98ce0093bd2dd8b3e1bd4cff130d88ccfc2bd6af680509a34b05fba"
     },
     "Docs/_brain/registries/Resources.md": {
       "policy": "seed",
-      "sha256": "4bb321519785e98c4286b3e205eb312c63894ae41c9069ba0f6b826342b51c9c"
+      "sha256": "c443cb13512d6c5ae2d1cdbd512ad95c67a001c3a0a8e6814814e4a028ee99f6"
     },
     "Docs/_brain/registries/Stale.md": {
       "policy": "seed",
-      "sha256": "dc7ce0c2e39c177aa0a69907577210547b3d7e00967ca8d49184eec412d39022"
+      "sha256": "c267311468afc93b78ea363b16002dc38138567cb68eb79c577cbb3bcf2626c7"
     },
     "Docs/_brain/requirements.txt": {
       "policy": "managed",
@@ -190,99 +194,123 @@
     },
     "Docs/_brain/templates/mechanic.md": {
       "policy": "managed",
-      "sha256": "0fbab564bcfdea804fed90540276b445a43c27f59899d6d0795351173f1ea9ac"
+      "sha256": "ff2689ddf3f2b836b15ad8c25e17088524bdaa099b483bad55e5b63c7a9bbb0c"
     },
     "Docs/_brain/tests/test_brain.py": {
       "policy": "managed",
-      "sha256": "933a8a090e80e1d8e43bdf69ca87ba739052dc96b1cd1ed405e25a6588a1618e"
+      "sha256": "1a5cd17ad0b16cc3c7e6ad11de1a17be2f63bdcec4ca4128918ecce9bf96ff45"
+    },
+    "Docs/_brain/tests/test_preferences.py": {
+      "policy": "managed",
+      "sha256": "03cb6488fd315401ac1752db5df277fb135ab64937c739b64ba1de41862aece6"
     },
     "Docs/_brain/tests/test_tools.py": {
       "policy": "managed",
-      "sha256": "8ee80568b3b105a7906ecc2fbff3c1f7c0c786b138c88920dc30601e77156a0c"
+      "sha256": "df760915544fa2facfd495cce5e6f37c02281db9ca7f19f41f90e140f80bd606"
+    },
+    "Docs/_brain/tests/test_v3.py": {
+      "policy": "managed",
+      "sha256": "9ac858111336ee633f3ccfbcde9a3dfe3d1a72a567cc6be079f7d668012687b4"
     },
     "Docs/agent-rules/CSHARP.md": {
       "policy": "managed",
-      "sha256": "372c57bb696f8e7065381fc87bc6a9ef590bed99718ca51720294f55d914e761"
+      "sha256": "d615b945705341142f3ab4171886e202292bb2174d16872090f3bd839569cb6c"
     },
     "Docs/agent-rules/EVALUATION.md": {
       "policy": "managed",
-      "sha256": "429a6d3696f20ec8710eba6a28477e121c8400ebe6e14ef09e45f5405a6ee2c8"
+      "sha256": "f707467285105175f4268f1f2e2d375df45eb163b745e1152968796cc8d5a0d4"
     },
     "Docs/agent-rules/MIGRATION.md": {
       "policy": "managed",
-      "sha256": "9e74755413238a0d63242dd192e5a20b1323d17fad4e65956a4b2f7fbf6094d6"
+      "sha256": "b03c8cc87e8b080f0fdfe2f2e7f44677847590220d660e62dad83902dfb8c22f"
     },
     "Docs/agent-rules/OPERATIONS.md": {
       "policy": "managed",
-      "sha256": "4c1e1c04f7bd20ba32badbdb3823d7273d7c6aa41517704f5b86855b8c677e61"
+      "sha256": "e7966a03994a54d466c9e9ee40f7b47125ae2897f611b5ce17ac7e6321484171"
     },
     "Docs/agent-rules/PROJECT.md": {
       "policy": "seed",
-      "sha256": "cfd0983c57e15f6cc3d36f00059b3610c03600ed42441aef32b015b1885edb68"
+      "sha256": "60f404ce67dc604779e951086b47e86a9950dff5417f2e4368b02ea596e5ee50"
     },
     "Docs/agent-rules/SETUP.md": {
       "policy": "managed",
-      "sha256": "ccba748bb30b197bcc504a560c39ac2d5c3cdaee07878e04509e577009902cfb"
+      "sha256": "f8ab9d0f8f0496025856f77b9e983d8b6a5867e7c8aa71eac6c647849386bbe6"
     },
     "Docs/agent-rules/UNITY.md": {
       "policy": "managed",
-      "sha256": "71cb474688b672842e67b88b09405297b1ed0e71a3c4f8e8d2f6241927e736ce"
+      "sha256": "0eefc92f9c2fd037d8b1d186750cbf3a1372dc567b4d842e81b34581074c176b"
     },
     "Docs/agent-rules/WORKFLOW.md": {
       "policy": "managed",
-      "sha256": "64bcf378e4377ad78e7b9a35be715b162526cda6aefe02709d7b8b7a76ec4c92"
+      "sha256": "9bc3aa0d7a5c015f903a7f3c31d245f8c8d54c8b87a8800624e67e52f5f476c7"
     },
     "Docs/ARCHITECTURE.md": {
       "policy": "seed",
-      "sha256": "ec9f36fd29b6d4ac185598d75f21a0759792bb164063c11911bb59ec23fe5e8e"
+      "sha256": "2b566508fbda95ecfb68951f3c44bbe5842b6cc53d37dff6b4af783ca9ca0aca"
     },
     "Docs/Guides/UNITY_COMPOSITION_GUIDE.md": {
       "policy": "managed",
-      "sha256": "fddd15f736d677eaca06fde5ed453b3b7bb4dac752b949407e7d3bb99b6f6e53"
+      "sha256": "24ae324c48a373718a4017671c6ad59f5238c8a68f561be898c59cfda0c9d80e"
     },
     "Docs/INDEX.md": {
       "policy": "seed",
-      "sha256": "e679dc4df819d43df0e878870535e3ac85f35d09fb1dfd43c2e6f57c06d2ae8d"
+      "sha256": "f83c0576e1ceeb9f3068b3975b0fbd1fac498fe9ee24c7abcc19f0d414bac7f5"
     },
     "Docs/Memory/DECISIONS.md": {
       "policy": "seed",
-      "sha256": "14b5e329bcaf88a6d130b662cfeba0275936932a70e5ee993e185520bce2573a"
+      "sha256": "cbc0b185b6cdb3e95aff81ed14f4bd6e56d1a83ee1de9a3a1aec48d01e840029"
     },
     "Docs/Memory/HANDOFF.md": {
       "policy": "seed",
-      "sha256": "f860a86f26d44a09fea2551a6224f389c1de4155a8e877df65ac1557f2bf1869"
+      "sha256": "5113a39e1bd177279b6249de08565e777293c82f757ae54822c3e085cfd5cb88"
     },
     "Docs/PROJECT.md": {
       "policy": "seed",
-      "sha256": "fd9dfc862546737c583102bd77196cada3eeba36f27a8036785670d4ee5a2ff1"
+      "sha256": "aa56ff3869964b5a238dcad32f9891008629838ebf59a38b3292120548147346"
     },
     "Scripts/agent.py": {
       "policy": "managed",
-      "sha256": "1b6e0ed7e88b164e9557a11c7c19f787f2496ae03b30a7d46572960518d25de8"
+      "sha256": "82c872e0eb0af16ce4ac52eb6abf2c4a381724f4ad5509988b1fbd43b30e60e0"
     },
     "Scripts/agentlib/checks.py": {
       "policy": "managed",
-      "sha256": "32ef8b9a4cd391bb96757ce6e803d246e74e32f04f8514ec6e436b25a52ff98a"
+      "sha256": "1af902c07a36e775a099d2fc02a4fc3ef1da8ffbac22dc812957d30998aec724"
     },
     "Scripts/agentlib/common.py": {
       "policy": "managed",
-      "sha256": "d158b3cb435bb4896f4d37f2b2fb62166cb16dc2fcda49ddccd524aacde49cba"
+      "sha256": "0e2512575c46ec558b99b6d9c0e03610f76399a6e21e4712baabdc562c4b2585"
+    },
+    "Scripts/agentlib/context.py": {
+      "policy": "managed",
+      "sha256": "0e54c68fc9fa2bbe2bb6c38e8e114ffc515b9ee90878a6145bddf3e0bdbdf1d5"
     },
     "Scripts/agentlib/evals.py": {
       "policy": "managed",
-      "sha256": "c10c66e13be5be99008dc01ad3edfaccc1e1048ca202236a657d6889a0aa996f"
+      "sha256": "511f89a124b7de37e0983f432cbd1ae14d9d33b2f87144206c11a51a70dcb705"
     },
     "Scripts/agentlib/hook.py": {
       "policy": "managed",
-      "sha256": "141b74bba21716ee233e8cbee2419c1332b441a1ba8288c3612958974b78d829"
+      "sha256": "49fda894d5778ed7cc911fd8d37b6746793003343c2d0c491e85409d240be3f9"
     },
     "Scripts/agentlib/install.py": {
       "policy": "managed",
-      "sha256": "c2c0bf9b59b9d0804ed4122b22382352015b1bc57e0aab817bb72488e538ac82"
+      "sha256": "80de7d7fd887019e5db55a39af51b11c8122a2bec30df7b4c661e5329966d244"
+    },
+    "Scripts/agentlib/metrics.py": {
+      "policy": "managed",
+      "sha256": "a99796c925388f8ce8e85dc78eed9369483b589ab93bcdc0fadb30870c4556f9"
+    },
+    "Scripts/agentlib/preferences.py": {
+      "policy": "managed",
+      "sha256": "0b1210807a79445d39af1a4d854527af9edb5856ce5ae2bc77a31529807182b0"
+    },
+    "Scripts/agentlib/scope.py": {
+      "policy": "managed",
+      "sha256": "2bd56e9d274c44002c3dcece290c9572eabbabd449b781e8b14b2c923002c47b"
     },
     "Scripts/eval_agents.py": {
       "policy": "managed",
-      "sha256": "f728c2fbabe815d57078e1b536d36e5872613c10d7726365c70eb54cb4723e17"
+      "sha256": "682741fe3bea990b087cabe7d5ed3c248d70d5b6c25fd4f340959fef1fc236aa"
     }
   }
 }

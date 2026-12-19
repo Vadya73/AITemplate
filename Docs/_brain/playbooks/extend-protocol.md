@@ -1,18 +1,11 @@
-# Изменить протокол или формат сохранений
+# Extend a protocol
 
-Применяется только если в проекте существует соответствующий контракт.
-Не добавляет MessagePack или конкретную схему сериализации в новый проект автоматически.
-
-1. Найди определения контракта, потребителей, хранилище старых данных и команды генерации в текущем репозитории.
-2. Установи требования совместимости с выпущенными версиями; неизвестное состояние релиза уточни.
-3. Для числовых идентификаторов MessagePack `Union(N)` / `Key(N)` не перенумеровывай существующие значения и не используй удалённые номера повторно.
-   Номер нового поля определяется внутри его типа; номер пакета — внутри соответствующего union.
-   Сверяй текущий максимум и зарезервированные значения по определениям и истории, а не по числам из старой заметки.
-4. [Реестр](../registries/ProtocolKeys.md) показывает упоминания в документах; это не полный список занятых номеров и не автоматическое распределение ID.
-5. Учти значения по умолчанию отсутствующих полей, неизвестные поля, чтение старых данных и смешанные версии компонентов.
-6. Обнови источник контракта и запусти реальный генератор по правилам проекта; результат генерации вручную не редактируй.
-   Если конкретный проект ограничивает запуск, соблюдай его правило из `PROJECT.md`.
-7. Проверь появление новых типов/форматтеров в результате и совместимость соответствующими тестами.
-8. Обнови описание контракта и пересобери документацию.
-
-См. [документирование](document-a-mechanic.md) и [паспорт проекта](../../agent-rules/PROJECT.md).
+Find the owning type, serializer, actual schema, callers, consumers and counterpart repository when applicable.
+Check [protocol keys](../registries/ProtocolKeys.md) against source. Numeric keys belong to a specific type.
+Never renumber existing fields, reuse retired IDs or assume the next free number from documentation alone.
+Confirm compatibility with deployed peers, stored data, missing fields, defaults, nullable values and unknown fields.
+Prefer additive changes where supported. Coordinate breaking changes and version gates before dependent work.
+Update authoritative definitions, run approved generators and update handlers and paired docs.
+Never query databases or apply migrations. Prepare files for the user.
+Check round trips, old and new fixtures, malformed inputs and relevant integration paths.
+Update protocol_keys, code references and the [reviewed page](document-a-mechanic.md).

@@ -1,18 +1,12 @@
-# C#
+# C# conventions
 
-Применяется только при работе с C#.
-Синтаксис и API должны соответствовать фактической версии языка и целевому runtime проекта.
+Use the project's actual language version and target runtime.
 
-## Стиль
-
-- Типы, публичные методы и свойства — `PascalCase`; параметры и локальные переменные — `camelCase`.
-- Приватные поля, включая `[SerializeField] private`, — `_leadingUnderscore`.
-- Интерфейсы — `IName`; один основной тип на файл, имя файла совпадает с именем типа.
-- Не размещай тело `if`, `for`, `while`, `foreach` на той же строке, что и оператор.
-  Сохраняй принятый рядом стиль скобок.
-- Предпочитай небольшие методы и явные зависимости, избегай глубоких иерархий и лишних абстракций.
-- `/// <summary>` используй для публичного API с неочевидным контрактом, а не для каждого члена.
-- Не добавляй суффиксы legacy-фреймворков и ограничения конкретного ECS без проектного правила.
+- PascalCase for types, public methods and properties. camelCase for parameters and locals.
+- Prefix private fields, including serialized fields, with an underscore. Use IName for interfaces.
+- Prefer one primary type per matching file. Keep methods focused and dependencies explicit.
+- Put bodies of if, for, foreach and while on separate lines. Follow surrounding brace style.
+- Use XML summaries for non-obvious public contracts. Avoid inherited framework suffixes and unsupported ECS assumptions.
 
 ```csharp
 if (condition)
@@ -21,9 +15,6 @@ if (condition)
 }
 ```
 
-## Контракты
-
-На каждую подписку на событие должна приходиться отписка с соответствующим временем жизни.
-Не подавляй ошибки пустым `catch`; учитывай отмену и освобождение ресурсов в асинхронном коде.
-Если используются стабильные числовые ID в протоколе или сохранениях, сохраняй их совместимость по [плейбуку](../_brain/playbooks/extend-protocol.md).
-Наличие MessagePack, DI-контейнера или конкретного генератора не предполагается.
+Pair subscriptions with lifetime-matched cleanup. Handle cancellation and disposal. Never swallow errors in empty catches.
+Preserve stable numeric IDs in [protocols and saves](../_brain/playbooks/extend-protocol.md).
+Verify actual serialization, DI and generation tools before using them.

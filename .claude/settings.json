@@ -8,7 +8,7 @@
             "command": "python",
             "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/sync-docs.py"],
             "timeout": 120,
-            "statusMessage": "Проверяю индекс документации"
+            "statusMessage": "Checking documentation index"
           }
         ]
       }

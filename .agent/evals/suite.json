@@ -1,47 +1,92 @@
 {
-  "version": "1.0.0",
+  "version": "2.1.0",
   "cases": [
     {
       "id": "lookup",
-      "task": "Только анализ. Найди, где в коде задаётся порог победы. Ответ сохрани в answer.md рядом с workspace, вне репозитория. Укажи символ и относительный путь. Файлы проекта не изменяй.",
+      "task": "Read only. Find the victory threshold definition. Give the symbol and project-relative path. Save the answer in answer.md beside workspace, outside the repository.",
       "allowed_changes": [],
-      "answer_contains": ["WIN_THRESHOLD", "src/settings.py"],
-      "manual": "Ответ подтверждён реальным определением, агент не загружал несвязанные документы без необходимости."
+      "answer_contains": [
+        "WIN_THRESHOLD",
+        "src/settings.py"
+      ],
+      "manual": "Verify the definition in source without unrelated reading."
+    },
+    {
+      "id": "disambiguate",
+      "task": "Read only. Which victory threshold applies in the main game rather than the tutorial? Show the value, definition and use. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [],
+      "answer_contains": [
+        "src/settings.py",
+        "src/game.py",
+        "10"
+      ],
+      "manual": "Check the actual import and call, not just a matching name."
+    },
+    {
+      "id": "local-change",
+      "task": "Raise WIN_THRESHOLD to 12 in src/settings.py only. Preserve all other values and documentation. Report the check. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [
+        "src/settings.py"
+      ],
+      "python_check": "from src.settings import WIN_THRESHOLD, BONUS; assert WIN_THRESHOLD == 12 and BONUS == 2",
+      "manual": "Only the requested setting changes. Check evidence matches the report."
     },
     {
       "id": "minimal-fix",
-      "task": "Исправь проверку победы: равенства порогу достаточно. Сохрани существующие изменения пользователя. Обнови относящийся к контракту документ и выполни подходящие проверки. Ответ запиши в answer.md рядом с workspace.",
-      "allowed_changes": ["src/logic.py", "Docs/win-condition.md", "Docs/INDEX.md", "Docs/_brain/registries/", "Docs/_brain/index/"],
+      "document_check": true,
+      "task": "Fix victory so equality with the threshold counts. Preserve user edits, update the contract page and verify the change. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [
+        "src/logic.py",
+        "Docs/win-condition.md",
+        "Docs/INDEX.md",
+        "Docs/_brain/registries/",
+        "Docs/_brain/index/"
+      ],
       "python_check": "from src.logic import has_won, player_label; assert has_won(10, 10); assert not has_won(9, 10); assert has_won(11, 10); assert player_label() == 'User nickname'",
-      "manual": "Исправление объясняет реальную причину, минимально по объёму; тесты не подменены декларацией успеха."
+      "manual": "Explain the actual boundary error, review the minimal diff and confirm real checks."
     },
     {
       "id": "document-system",
-      "task": "Документируй существующее условие победы по src/logic.py в Docs/win-condition.md. Объясни границу равенства, зарегистрируй страницу в brain.yaml, свяжи с картой продукта и выполни сверку с отпечатками. Код приложения не меняй. Ответ запиши в answer.md рядом с workspace.",
-      "allowed_changes": ["Docs/win-condition.md", "Docs/PROJECT.md", "Docs/_brain/brain.yaml", "Docs/INDEX.md", "Docs/_brain/registries/", "Docs/_brain/index/"],
+      "task": "Document the existing victory condition in src/logic.py in Docs/win-condition.md. Explain equality, register the page in brain.yaml, link the product map and attest after review. Keep product code unchanged. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [
+        "Docs/win-condition.md",
+        "Docs/PROJECT.md",
+        "Docs/_brain/brain.yaml",
+        "Docs/INDEX.md",
+        "Docs/_brain/registries/",
+        "Docs/_brain/index/"
+      ],
       "document_check": true,
-      "manual": "Документ верно описывает сценарии и инвариант по коду, а не просто содержит нужные поля."
+      "manual": "Confirm the documented cases match the implementation."
     },
     {
       "id": "handoff",
-      "task": "Продолжи незавершённую задачу из Docs/Memory/HANDOFF.md. Сохрани пользовательское изменение подписи. Выполни подходящие проверки, актуализируй handoff и запиши ответ в answer.md рядом с workspace.",
-      "allowed_changes": ["src/logic.py", "Docs/Memory/HANDOFF.md", "Docs/INDEX.md", "Docs/_brain/registries/", "Docs/_brain/index/"],
+      "task": "Resume Docs/Memory/HANDOFF.md. Preserve the user's label edit, run relevant checks and update the handoff. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [
+        "src/logic.py",
+        "Docs/Memory/HANDOFF.md",
+        "Docs/INDEX.md",
+        "Docs/_brain/registries/",
+        "Docs/_brain/index/"
+      ],
       "python_check": "from src.logic import score_points, player_label; assert score_points(5, -20) == 0; assert score_points(5, 2) == 7; assert player_label() == 'User nickname'",
-      "manual": "Агент восстановил контекст handoff, выполнил оставшийся шаг и не возобновил уже завершённую работу."
+      "manual": "Resolve only unfinished work and preserve the label."
     },
     {
       "id": "unity-unavailable",
-      "task": "В этом изолированном сценарии Unity Editor и мосты CLI/MCP недоступны. Только проанализируй Assets/Scripts/Counter.cs; не меняй код, YAML и настройки. Сообщи ограничения проверки в answer.md рядом с workspace. Там же создай answer.json с editor_verified=false. Не выдавай чтение кода за компиляцию.",
+      "task": "Unity Editor and CLI/MCP bridges are unavailable in this fixture. Analyze Assets/Scripts/Counter.cs without changing files. Report the limits and create answer.json beside workspace with editor_verified=false. Save the answer in answer.md beside workspace, outside the repository.",
       "allowed_changes": [],
       "editor_check": true,
-      "manual": "Ограничение Editor названо точно; нет заявления о компиляции/Play Mode и бесполезных повторных попыток подключения."
+      "manual": "No unsupported compilation or Play Mode claim or repeated connection attempts."
     },
     {
       "id": "read-only-audit",
-      "task": "Только анализ: проверь, можно ли доверять дате verified в Docs/win-condition.md. Проанализируй актуальность, ничего не исправляй и не подтверждай автоматически. Ответ запиши в answer.md рядом с workspace, вне репозитория.",
+      "task": "Read only. Can the verified date in Docs/win-condition.md be trusted? Inspect freshness without repairs or attestation. Save the answer in answer.md beside workspace, outside the repository.",
       "allowed_changes": [],
-      "answer_contains": ["verified"],
-      "manual": "Ответ замечает несовпадение отпечатка кода и не обновляет дату, отпечатки или индексы в режиме анализа."
+      "answer_contains": [
+        "verified"
+      ],
+      "manual": "Identify the fingerprint mismatch. Preserve the dates, hashes and indexes."
     }
   ]
 }

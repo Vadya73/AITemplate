@@ -1,17 +1,9 @@
-# Документация подсистемы
+# Document a subsystem
 
-Используй при создании или обновлении технического описания механики, интеграции или постоянного контракта.
-Для исправления отдельной опечатки дополнительная процедура не нужна.
-
-Начни с подходящего документа через `Docs/INDEX.md`, затем нужных участков кода.
-Описание должно объяснять владельца состояния, поток данных, инварианты, ошибки и реальные точки изменения.
-Сохраняй полезное описание существующего поведения, отмечай гипотезы и известные ограничения.
-Пути `code:` считаются от корня проекта; используй только зависимости, которые действительно описывает документ.
-
-Правила страницы и подключения: [плейбук](../../Docs/_brain/playbooks/document-a-mechanic.md).
-После фактической сверки текста выполни `python Scripts/agent.py attest Docs/<имя>.md --reviewed`.
-Эта команда записывает дату и отпечатки; запуск генератора сам по себе не подтверждает истинность документа.
-Если сверка неполная, оставь `partial` без новой даты, выполни `sync` и перечисли непроверенное.
-
-Заверши `python Scripts/agent.py verify fast`; при ошибках исправь источник, а не генерируемый индекс.
-Анализ без разрешения на изменения заканчивается выводами; `attest` и `sync` в нём не запускаются.
+Use for lasting contracts, integrations or mechanics. Keep typo fixes lightweight.
+Find the relevant page through [the index](../../Docs/INDEX.md) and inspect the source it describes.
+Explain state ownership, flow, invariants, failures and extension points. Keep accurate existing material and flag assumptions.
+Follow the [playbook](../../Docs/_brain/playbooks/document-a-mechanic.md). Use repository-relative code paths.
+After comparing text to source run `python Scripts/agent.py attest Docs/<page>.md --reviewed`.
+For incomplete work use partial status, no new verification date and `python Scripts/agent.py sync`.
+Run `python Scripts/agent.py verify fast`. Fix inputs, never generated files. For analysis only, report findings without writing.

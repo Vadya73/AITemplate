@@ -1,8 +1,8 @@
 ---
 id: architecture
-title: Архитектура
+title: Architecture
 domain: Project
-hint: границы модулей, поток данных, контракты и ключевые файлы
+hint: module boundaries, data flow, contracts and key files
 status: missing
 verified: null
 side: standalone
@@ -12,34 +12,30 @@ related:
 - project
 ---
 
-# Архитектура
+# Architecture
 
-Заполняется по фактическому коду нового проекта.
-Не переносите сюда структуру модулей другой игры.
+Document the actual project after inspection.
 
-## Краткая схема
+## Summary
 
-Заполнить точки входа, владельцев состояния, границы модулей и направления зависимостей.
+Identify modules, boundaries, owners and allowed dependencies.
 
-## Поток данных и контракты
+## Data flow and contracts
 
-Заполнить путь запроса/команды от инициатора до результата, обработку ошибок и границы доверия.
-Если есть несколько репозиториев, разделить описания по владельцам реализации и связать документы относительными ссылками.
+Trace startup, inputs, state transitions, integration points, failures and cleanup.
 
-## Инварианты и ловушки
+## Invariants and pitfalls
 
-Указывать только подтверждённые ограничения; гипотезы маркировать отдельно.
-Подтверждённую ловушку записывать самостоятельной строкой с маркером предупреждения.
+Record compatibility requirements, lifetime rules and confirmed exceptions.
 
-## Ключевые файлы
+## Key files
 
-Добавить реальные пути кода в `code:` и коротко объяснить их роли.
+Link entry points and owners using repository-relative paths.
 
-## Что проверять
+## What to check
 
-Заполнить сценарии и команды проверки после знакомства с проектом.
+List observable scenarios and existing tests.
 
-## Связанные документы
+## Related pages
 
-- [Карта продукта](PROJECT.md).
-- [Архитектурные решения](Memory/DECISIONS.md).
+[Product map](PROJECT.md) · [Decisions](Memory/DECISIONS.md)

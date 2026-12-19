@@ -1,105 +1,47 @@
-# Подробные правила разработки и документации
+# Development workflow
 
-Загружай нужные секции при работе с архитектурой, документацией или нетривиальным изменением.
-Краткие постоянно действующие правила находятся в корневом `AGENTS.md`.
-Проектные факты и исключения находятся в `Docs/agent-rules/PROJECT.md` от корня проекта.
-Незаполненный пункт означает «неизвестно», а не разрешение придумать значение.
-Явные инструкции пользователя в текущей задаче важнее настроек шаблона.
+Read only relevant sections. [Root rules](../../AGENTS.md) apply throughout.
+Check nested instructions and [project facts](PROJECT.md) when unfamiliar. Use existing conventions unless the user specifies otherwise.
 
-## Начало работы
+## Communication and scope
 
-1. При неизвестных проектных правилах открой `Docs/agent-rules/PROJECT.md`; учитывай применимые вложенные `AGENTS.md`.
-2. Начни знакомство с системой с `Docs/INDEX.md`; для терминов используй `Docs/_brain/glossary.md`.
-3. Подключай тематические правила по задаче: [C#](CSHARP.md), [Unity](UNITY.md), [композиция Unity](../Guides/UNITY_COMPOSITION_GUIDE.md).
-   Правила Unity действуют только для Unity-проектов; C# — только для C#.
-4. Проверь состояние рабочего дерева и существующие изменения пользователя перед правками.
-5. Для новой кодовой базы сначала установи реальные точки входа, зависимости и команды проверки по файлам проекта.
-   Не выдавай рекомендации из шаблона за уже установленный стек.
+Read .agent/preferences.json once if available. Match the user's language when language is auto.
+Use docs_language for new project prose, preserve existing languages and identifiers.
+Brief answers give results, evidence and limits. Standard adds rationale. Detailed adds relevant tradeoffs.
+Share plans according to planning. A plan alone is not a request for approval.
+For major work establish acceptance criteria and checks before dependent edits.
+Separate evidence from hypotheses. Investigate plausible causes and explain the confirmed one simply.
+Group consequential questions with a recommendation. Handle routine reversible details independently.
+Do not expand the task to adjacent issues. Complete authorized work through verification.
 
-## Общение и выполнение
+## Changes and data
 
-- Объяснения и документация — на русском; код, идентификаторы, комментарии и сообщения коммитов — на английском, если проект не требует иного.
-- Отвечай кратко, конкретно, дружелюбно, без вводной воды; сначала результат, затем необходимые пояснения.
-- Считай пользователя опытным разработчиком.
-  Объясняй причину проблемы простым языком и обосновывай решения фактами.
-- Перед правками обдумай ограничения и подход; для существенной задачи кратко сообщи план действий.
-  Не требуется публиковать внутренние рассуждения или фиксированное количество абзацев.
-- Доводи согласованную задачу до проверяемого результата.
-  Не останавливайся на описании возможного решения, если можешь выполнить работу.
-- Различай факт, гипотезу и непроверенное предположение.
-  Рассматривай несколько причин ошибки до выбора исправления.
-- Если неизвестное требование, архитектурный выбор, состояние релиза или контракт влияет на результат, уточни его до зависимых изменений.
-  Объединяй вопросы и предлагай рекомендуемый вариант; используй доступный инструмент вопросов или обычный текст.
-  Рутинные обратимые детали реализации решай самостоятельно в рамках уже согласованной задачи.
-- Предлагай полезные улучшения и нетривиальные решения, когда они помогают задаче; не расширяй объём правок без необходимости.
-- Не добавляй нравоучений и отвлечённых предупреждений.
-  Обсуждай существенный и неочевидный риск, если он влияет на действие пользователя.
+- Inspect existing changes, callers and contracts. Preserve user work and behavior outside the task.
+- Commit, publish or push only on request. Never reset unrelated edits or use destructive Git operations without authorization.
+- Never access local or live databases, use SQL clients or apply or revert migrations. Prepare parameterized SQL and migration files for the user.
+- Keep secrets, credentials and machine permissions out of the repo. Review generators before first use.
+- Prefer focused modules, explicit dependencies and existing patterns. Aim for roughly 200 lines where natural. Keep cohesive code together.
+- Explain non-obvious intent, constraints or workarounds in comments. Avoid redundant narration.
+- For dependencies follow ask, follow-project or avoid. Ask before adding when required, respect project policies and prefer current libraries.
 
-## Изменения и данные
+## Verification
 
-- Делай минимальное полное исправление, сохраняй существующее поведение вне согласованной задачи.
-  Изучи затронутые пути исполнения, вызовы и контракты до правок.
-- Не откатывай чужие изменения и не выполняй разрушительные операции Git без явного запроса.
-  Коммит, публикация и отправка в remote выполняются по запросу пользователя.
-- Никогда не подключайся к реальной или локальной БД и не читай/изменяй её данные напрямую.
-  Не запускай SQL-клиенты, запросы, применение или откат миграций.
-  Пиши код, параметризованный SQL и файлы миграций; пользователь выполняет операции с БД сам.
-- Не правь сгенерированные файлы вручную.
-  Найди источник и генератор; специфические ограничения и команды возьми из `PROJECT.md`.
-- Не переноси в репозиторий секреты, токены, локальные разрешения агента, машинные абсолютные пути и историю чужого проекта.
-- Строй новое простым, читаемым, модульным кодом.
-  Композиция и явные зависимости предпочтительнее глубокого наследования.
-  Следуй SOLID/GRASP без создания абстракций ради абстракций.
-- Держи файлы небольшими и сфокусированными, ориентир — до 200 строк.
-  Не дроби связный код только ради числа строк.
-- Комментарий нужен для неочевидной причины, ограничения, обхода ошибки SDK или важного порядка действий.
-  Не пересказывай код, не дублируй имена и документацию; предпочитай понятное имя или отдельный метод.
+For tests=behavior cover changed behavior and regressions, when-useful targets meaningful risk, on-request limits authoring to explicit requests.
+Always meet applicable project requirements and run relevant existing checks. Never install a test framework by assumption.
+Test observable contracts and failures. Follow verification preferences, broaden for risk and report blockers.
+Check compilation, tools and Editor behavior before claiming success. Include evidence for UI and generated changes in PRs.
+Keep requested commits focused and follow local task numbering.
 
-## Проверка результата
+## Documentation
 
-- После значимого изменения запускай подходящую проверку поведения, сборку или имеющиеся тесты.
-  Масштаб проверки должен соответствовать риску изменения.
-- Не заявляй об успешной компиляции, тестировании в Editor или работе hook без фактической проверки.
-  Если среда недоступна, явно назови, что не проверено.
-- Новые тесты должны проверять контракт и ошибки поведения, а не повторять реализацию.
-- В отчёте укажи результат, важные изменения, выполненные проверки и существенные ограничения.
-- Коммиты должны быть небольшими и законченными; формат номера задачи определяется проектом.
-  В PR укажи проблему, итоговое поведение и проверку; для UI приложи доступное визуальное подтверждение, для codegen — список обновлённых артефактов.
+Update changed documented contracts with the code. Consult [selected sections](../INDEX.md), pitfalls and coverage.
+Follow the [playbook](../_brain/playbooks/document-a-mechanic.md) for complex mechanics and non-obvious contracts.
+Keep durable decisions in memory, unfinished work in handoff and completed task reports in Git or PRs.
+Use sync after documentation, source index or configuration changes. Resolve merge conflicts in the source, then regenerate.
+Use relative Markdown links and one source line per sentence where practical. Respect existing language and style.
 
-## Документация и Second Brain
+## Windows
 
-- Документация является частью изменения: обновляй описание изменённого контракта в той же задаче/коммите.
-  Код — источник истины о текущем поведении; обнаруженное расхождение исправляй в документе.
-- Читай нужные секции по диапазонам в `Docs/INDEX.md`, не весь массив документации.
-  Для поиска кода сначала используй `Docs/_brain/index/symbols.tsv`, если язык поддержан и индекс содержит нужные данные; затем адресный `rg`.
-- Поперечные вопросы ищи в `Docs/_brain/registries/`, типовые процедуры — в `Docs/_brain/playbooks/`.
-  `Coverage.md` связывает документы с путями кода; `Stale.md` показывает ограничения актуальности.
-- Новую сложную механику, интеграцию или неочевидный контракт документируй по [плейбуку](../_brain/playbooks/document-a-mechanic.md).
-  Добавь документ в `Docs/_brain/brain.yaml`, свяжи с соседями относительными Markdown-ссылками.
-- Ставь `verified: YYYY-MM-DD` только после фактической сверки документа с кодом.
-  `python Scripts/agent.py attest Docs/<файл>.md --reviewed` сохраняет дату и отпечатки перечисленных файлов; это явное подтверждение автора, а не автоматическая оценка качества.
-  Черновики помечай `status: partial` или `missing` и оставляй `verified` пустым.
-- Подтверждённую ловушку запиши самостоятельной строкой с `⚠️` в соответствующем документе.
-  Новое соответствие русского термина и кода добавь в глоссарий.
-- После примерно 2500 слов выноси справочные таблицы, карты файлов и сценарии в подстраницы с `parent: <id>` в `brain.yaml`.
-  Инварианты, поток данных и ловушки оставляй в основном документе.
-- Завершённый отчёт задачи относится к Git/PR, а не к постоянному описанию механики.
-  В `Docs/Memory/HANDOFF.md` сохраняй только незавершённую работу и проверяемый контекст следующей сессии.
-- После изменения документов, конфигурации индекса или индексируемого кода выполни `python Docs/_brain/build.py`.
-  Стандартный hook только проверяет; синхронизацию выполняй явно в задаче с разрешёнными изменениями документации.
-- `Docs/INDEX.md`, `_brain/DATA.md`, `_brain/index/*`, `_brain/registries/*` генерируются.
-  При конфликте сначала разреши исходные документы и `brain.yaml`, затем пересобери результаты.
-- В рукописном Markdown используй отдельную исходную строку на предложение/самостоятельное утверждение.
-  Не переноси прозу по фиксированной ширине, не переформатируй чужие абзацы; строка таблицы остаётся одной строкой.
-
-## Windows и инструменты
-
-- Поиск начинай с `rg` / `rg --files`, при отсутствии используй доступный аналог.
-  Группируй независимые чтения и проверки.
-- Предпочитай MCP или нативный инструмент shell-команде при равных возможностях.
-  Минимизируй видимые окна терминала; фоновые процессы запускай без окна или со скрытым окном.
-  Не пропускай необходимую проверку ради этого предпочтения.
-- Для путей PowerShell используй `-LiteralPath`, где это уместно.
-  Перед рекурсивным удалением/перемещением проверь абсолютный путь и его принадлежность нужному каталогу.
-- Не передавай удаление из PowerShell в `cmd /c` и не собирай операции с файлами строковой интерполяцией.
-  Не используй `$HOME` и другие системные переменные для временных значений задачи.
+Prefer equivalent native or MCP tools. Group checks, hide background helpers and use rg for targeted search.
+Use PowerShell -LiteralPath where appropriate. Verify absolute paths before recursive moves or removals.
+Never pass deletion from PowerShell to cmd or construct file operations from command strings.

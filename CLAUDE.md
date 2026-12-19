@@ -1,9 +1,6 @@
 # Claude Code
 
-Общие правила находятся в одном файле, чтобы Codex и Claude не расходились.
-
 @AGENTS.md
 
-Загружай проектные и тематические правила по маршруту из `AGENTS.md` только для текущей задачи.
-Stop-hook из `.claude/settings.json` выполняет проверку без записи; режим и строгость задаются в `.agent/project.json`.
-Наличие настройки не подтверждает фактическое подключение hook в установленном Claude.
+Load additional rules only for the task. The Stop hook checks docs without editing the project.
+See `.agent/project.json` for mode and enforcement. Confirm actual hook registration in the running client.

@@ -20,7 +20,7 @@ def main():
     if args.version is None:
         marker = ROOT / "template.json"
         if not marker.is_file():
-            parser.error("Для первого выпуска нужен --version")
+            parser.error("The first release requires --version")
         args.version = json.loads(marker.read_text(encoding="utf-8"))["version"]
     if (ROOT / ".agent/template-lock.json").exists():
         parser.error("Installed projects cannot become a pristine template implicitly")
@@ -33,7 +33,7 @@ def main():
         relative = path.relative_to(ROOT).as_posix()
         if any(part in excluded or part.endswith(".local.json") for part in path.relative_to(ROOT).parts):
             continue
-        if relative.startswith(".agent/reports/") or relative in {"Scripts/install_template.py", "Scripts/refresh_manifest.py"}:
+        if relative.startswith(".agent/reports/") or relative in {".agent/preferences.json", "Scripts/install_template.py", "Scripts/refresh_manifest.py"}:
             continue
         seed = relative in SEEDS or any(relative == item or relative.startswith(item) for item in GENERATED)
         files[relative] = {"policy": "seed" if seed else "managed", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
@@ -44,7 +44,7 @@ def main():
         if not target.is_file() or target.read_text(encoding="utf-8") != content:
             raise SystemExit("Manifest is outdated")
     else:
-        target.write_text(content, encoding="utf-8")
+        target.write_text(content, encoding="utf-8", newline="\n")
     print(f"Manifest {args.version}: {len(files)} files")
 
 

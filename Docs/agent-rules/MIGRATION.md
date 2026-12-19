@@ -1,53 +1,23 @@
-# Источники и решения при переносе
+# Portability and ownership
 
-Шаблон собран из пользовательских `AGENTS.md`, `CLAUDE.md`, Second Brain и его генератора, общих настроек `AI_Settings` и родительского Claude Stop-hook.
-Источники не изменены; здесь намеренно нет абсолютных путей исходного проекта.
+Follow the [upgrade procedure](SETUP.md) for existing projects. Keep the receipt with the project.
+Never copy another project's runtime data, credentials, permissions, sessions, build caches or decision history.
 
-## Перенесено
+## Version changes
 
-- Русский язык объяснений, английский код, краткий и конкретный стиль общения.
-- Завершение задачи целиком, минимальное исправление, проверка нескольких гипотез и подходящие тесты.
-- Запрет прямой работы агента с реальной и локальной БД; код и миграции готовятся файлами.
-- Чистый модульный код, SOLID/GRASP, композиция, небольшие сфокусированные файлы, осмысленные комментарии.
-- C#-именование и запрет однострочных тел управляющих операторов.
-- Unity-композиция, жизненный цикл подписок, serialized-зависимости, раздельные контроллеры и логика.
-- Предпочтение живого Editor, CLI при наличии и MCP как альтернативы, явный выбор главного Editor при MPPM.
-- Документация в рамках изменения, дата реальной сверки, глоссарий, реестры ловушек и подстраницы.
-- Semantic line breaks и пересборка генерируемых документов после разрешения merge-конфликтов.
-- Second Brain: домены, подсказки, быстрые секции с диапазонами, граф относительных ссылок, карта данных, символы и актуальность.
-- Родительский Stop-hook обобщён на текущий checkout без списка конкретных репозиториев и переведён в проверку без записи.
-- Предпочтение тихой работы терминала на Windows.
+- Unrecorded legacy installations require a reviewed merge. A current manifest cannot reconstruct an old baseline.
+- Version 2 introduced recorded ownership, project checks, explicit review fingerprints and shared workflows.
+- Version 3 added bounded context, impact, scope, targeted checks and evaluation counters. Sync after upgrade.
+- Version 3.1 moves shared rules and generated labels to English and separates user preferences from project commands.
+  Existing project knowledge and glossary entries retain their language. New defaults are chosen during setup.
+  No schema change is required for .agent/project.json.
 
-## Обобщено или разрешено противоречие
+## What travels
 
-| Источник | Решение шаблона |
-|---|---|
-| Две большие копии правил в AGENTS/CLAUDE | Один общий AGENTS и подключение из CLAUDE |
-| Разные форматы сообщений коммитов | Формат — локальная настройка `PROJECT.md`; ни один старый формат не объявлен универсальным |
-| Запрос любого неизвестного и обязательный `AskUserQuestion` | Существенные неизвестные уточняются доступным способом; рутинные детали выполняются в рамках согласованной задачи |
-| Обязательные 2–3 абзаца рассуждений | Короткий план, если нужен; фиксированный объём внутреннего рассуждения не требуется |
-| «100% не сломать» | Проверка реальных контрактов и честный отчёт о непроверенном |
-| Odin и `[Header]` в разных файлах | Стандартный Header; Odin только при наличии и проектном соглашении |
-| Полный Unity Composition Guide с примерами старых игр | Перенесены общие принципы и процедуры; конкретные классы, сцены и повторы исключены |
-| Подразумеваемая автосборка после ответа | Read-only hook, явный sync в разрешённых задачах для обоих агентов |
-| Дата из Git/текста использовалась как `verified` | Только явно указанная дата реальной сверки |
-| Списки имён таблиц и путей исходной игры в парсере | Явные универсальные метаданные, ограниченное автоматическое извлечение |
-| Игнорирование некоторых «общих» файлов при stale-проверке | Проектные исключения по конкретным именам удалены; учитываются все заданные пути |
-| Автопочинка ссылок по совпадению имени | Генератор сообщает ошибку, агент исправляет ссылку осмысленно |
-
-## Не переносилось
-
-Название продукта, компания, режимы игры, идентификаторы задач, текущие максимумы/пропуски пакетов, конкретные аккаунты и токены.
-Версия Unity/C#/.NET, библиотеки и SDK, структура Assets, названия bootstrap-классов, таймеров, UI, сетевого API и DI.
-Entitas/Jenny-ограничения, MessagePack-команды исходной игры, I2-каталог и Google-таблица, имена ресурсов и таблиц БД.
-Серверные относительные пути исходной системы, её механики, SQL-сиды, тексты песен, glossary и готовые регистры с игровыми данными.
-Claude `settings.local.json`, машинные разрешения, пользовательские плагины, MCP endpoint, локальное окружение и раскладка Obsidian.
-
-Правила совместимости числовых ID и процесса локализации сохранены как условные плейбуки, а не обязательный стек нового проекта.
-
-## Использование исходного генератора
-
-Модули рендеринга, проверки ссылок и эвристического C#-индекса адаптированы из исходного Second Brain.
-Оркестратор, frontmatter, универсальные метаданные, покрытие и проверка актуальности переработаны для переносимости и режима без записи.
-Версия 2 отделяет текущую Git-диагностику от детерминированных результатов, сравнивает отпечатки кода и добавляет executable-проверки, skills, eval-фикстуры и versioned-обновление.
-Тесты используют временные каталоги; изменения исходных репозиториев для проверки не требуются.
+Shared rules retain scoped changes, evidence-based reporting, database restrictions, Windows safeguards, C# conventions,
+Unity composition and live Editor validation. Workflows are shared through thin Codex and Claude skill entries.
+Template checks and documentation generators are portable. The source README, release manifest, installer and release CI stay in the source.
+Project maps, configuration, memory, glossary, generated indexes, Claude settings and Obsidian configuration are seeded.
+Local choices, permissions and personal workspace state must never enter a release.
+Confirm tools, frameworks, SDK versions, localization, serialization, testing and release requirements from the target.
+Do not assume any legacy ECS, DI container, Unity package, server layout, account or database access.

@@ -99,17 +99,17 @@ class BrainTests(Fixture):
     def test_invalid_config_fails_without_writes(self):
         self.cfg(lambda cfg: cfg["symbols_index"].update(roots=["../../outside"]))
         before = self.snapshot()
-        self.assertIn("Неверный symbols root", self.build(expected=1))
+        self.assertIn("Invalid symbols root", self.build(expected=1))
         self.assertEqual(before, self.snapshot())
 
     def test_missing_registered_document_fails(self):
         self.cfg(lambda cfg: cfg["docs"].update({"not-there.md": {"domain": "Project", "hint": "bad"}}))
-        self.assertIn("Неверный путь документа", self.build(expected=1))
+        self.assertIn("Invalid document path", self.build(expected=1))
 
     def test_parent_cycle_is_rejected(self):
         self.add_doc("a.md", "# A\n\n[B](b.md)\n", {"domain": "Project", "hint": "a", "parent": "b"})
         self.add_doc("b.md", "# B\n\n[A](a.md)\n", {"domain": "Project", "hint": "b", "parent": "a"})
-        self.assertIn("Цикл parent", self.build(expected=1))
+        self.assertIn("Parent cycle", self.build(expected=1))
 
     def test_csharp_symbols_and_coverage_use_configured_roots(self):
         path = self.root / "src/Feature/Editor/Widget.cs"
@@ -120,13 +120,13 @@ class BrainTests(Fixture):
         self.build()
         self.assertIn("Widget\tclass", (self.root / "Docs/_brain/index/symbols.tsv").read_text(encoding="utf-8"))
         self.assertIn("src/Feature/Editor/Widget.cs", (self.root / "Docs/_brain/registries/Coverage.md").read_text(encoding="utf-8"))
-        self.assertIn("| `src/Feature` | 1 | да |", (self.root / "Docs/_brain/registries/Coverage.md").read_text(encoding="utf-8"))
+        self.assertIn("| `src/Feature` | 1 | yes |", (self.root / "Docs/_brain/registries/Coverage.md").read_text(encoding="utf-8"))
 
     def test_generated_line_ranges_match_actual_headings(self):
         self.build()
         index = (self.root / "Docs/INDEX.md").read_text(encoding="utf-8")
         document = (self.root / "Docs/PROJECT.md").read_text(encoding="utf-8").splitlines()
-        line = document.index("## Инварианты и источники истины") + 1
+        line = document.index("## Invariants and sources of truth") + 1
         self.assertIn(f"`L{line}-", index)
 
     def test_git_stale_and_dirty_detection(self):
@@ -148,8 +148,8 @@ class BrainTests(Fixture):
         self.assertEqual(before_git, self.snapshot())
         code.write_text("class ChangedExample {}\n", encoding="utf-8")
         self.build()
-        self.assertIn("Содержимое кода изменилось после сверки", report.read_text(encoding="utf-8"))
-        self.assertIn("Есть незакоммиченные изменения", self.run_python("Scripts/agent.py", "status"))
+        self.assertIn("Source changed since review", report.read_text(encoding="utf-8"))
+        self.assertIn("Uncommitted changes", self.run_python("Scripts/agent.py", "status"))
 
     def test_hook_checks_active_checkout_without_writing(self):
         self.build()
@@ -157,7 +157,7 @@ class BrainTests(Fixture):
         payload = json.dumps({"cwd": str(self.root / "Docs")})
         before = self.snapshot()
         output = self.run_python(".claude/hooks/sync-docs.py", input=payload)
-        self.assertIn("файлы не изменены", json.loads(output)["systemMessage"])
+        self.assertIn("files unchanged", json.loads(output)["systemMessage"])
         self.assertEqual(before, self.snapshot())
         self.build()
         self.assertEqual("", self.run_python(".claude/hooks/sync-docs.py", input=payload))

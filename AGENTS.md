@@ -1,39 +1,36 @@
-# Правила кодовых агентов
+# Coding agent rules
 
-- Объяснения — на русском; код, идентификаторы, комментарии и коммиты — на английском, если проект не требует иного.
-  Отвечай кратко и конкретно: результат, проверка, существенные ограничения.
-- Выполняй согласованную задачу до проверяемого результата; сохраняй чужие изменения и поведение вне задачи.
-  Существенные неизвестные требования уточняй до зависимых изменений; рутинные обратимые решения принимай самостоятельно.
-- Не подключайся к реальной или локальной БД, не выполняй запросы и миграции.
-  Готовь код и файлы миграций; операции с БД выполняет пользователь.
-- Не публикуй, не отправляй изменения в remote и не выполняй разрушительные операции без соответствующего запроса.
-  Не переноси секреты, машинные разрешения и историю другого проекта.
-- Не редактируй сгенерированные артефакты вручную: изменяй источник и запускай его генератор.
-- До правок проверь состояние затронутых файлов.
-  Подтверждай результат подходящей проверкой; недоступная проверка означает «не проверено», а не успех.
-- На Windows предпочитай MCP/нативный инструмент при равных возможностях, группируй терминальные проверки и скрывай окна фоновых процессов.
-  Не пропускай необходимую проверку ради этого предпочтения; проверяй абсолютный путь перед рекурсивным удалением/перемещением.
+Read `.agent/preferences.json` once if present. Follow the user's current request over project defaults.
+Otherwise reply in the user's language, briefly. Use English for code, comments, commits and new docs unless configured otherwise.
+Respect existing document languages. Preferences never authorize destructive actions.
 
-## Контекст по задаче
+- Complete the requested task, preserve unrelated behavior and user edits. Check affected files before editing.
+- Ask about consequential unknowns before dependent changes. Decide routine reversible details yourself.
+- Never connect to a live or local database or run queries or migrations. Prepare files for the user.
+- Do not publish, push or perform destructive operations without authorization. Keep secrets, machine permissions and unrelated history out of the repo.
+- Edit sources and run generators. Never patch generated outputs by hand.
+- On Windows prefer equivalent native tools or MCP, group shell checks and hide background windows.
+  Verify absolute paths before recursive removal or moves. Keep necessary validation.
 
-Читай только нужные материалы и применимые вложенные инструкции.
-Известная небольшая правка не требует полного знакомства с проектом.
+## Find only what matters
 
-| Когда | Куда смотреть |
+Follow applicable nested rules. For lookups confirm the definition and, if ambiguous, its usage. Cite the file and line.
+For local fixes check nearby contracts and tests. Expand only to resolve specific unknowns. Skip incidental fixes and formatting.
+
+| Task | Start here |
 |---|---|
-| Неизвестны команды, границы модулей, локальные исключения | [Паспорт проекта](Docs/agent-rules/PROJECT.md) |
-| Нужен контекст подсистемы | [Индекс документации](Docs/INDEX.md), затем нужные секции |
-| Известен русский термин, неизвестно имя в коде | [Глоссарий](Docs/_brain/glossary.md) |
-| Нужна реализация | Адресный `rg`, IDE/Editor; [карта C#](Docs/_brain/index/symbols.tsv), если полезна и актуальна |
-| Работа с C# / Unity | [C#](Docs/agent-rules/CSHARP.md) / [Unity](Docs/agent-rules/UNITY.md) |
-| Изменён задокументированный контракт | [Правила документации](Docs/agent-rules/WORKFLOW.md), [плейбук](Docs/_brain/playbooks/document-a-mechanic.md) |
-| Продолжение незавершённой задачи | [Handoff](Docs/Memory/HANDOFF.md) |
-| Первичная адаптация, документация, проверка Unity | Соответствующий skill в `.agents/skills` или `.claude/skills` |
+| Install, upgrade, configure preferences | [Agent guide](Docs/agent-rules/SETUP.md) and adapt-project skill |
+| Commands, boundaries, exceptions | [Project profile](Docs/agent-rules/PROJECT.md) |
+| Unknown area | `python Scripts/agent.py context "topic"` or [index](Docs/INDEX.md). Verify hints in source |
+| Unknown code name | [Glossary](Docs/_brain/glossary.md), targeted rg, IDE or [C# symbols](Docs/_brain/index/symbols.tsv) |
+| C# or Unity | [C#](Docs/agent-rules/CSHARP.md), [Unity](Docs/agent-rules/UNITY.md), unity-validation skill for Editor checks |
+| Changed documented contract | [Workflow](Docs/agent-rules/WORKFLOW.md), document-system skill |
+| Resume unfinished work | [Handoff](Docs/Memory/HANDOFF.md) |
 
-## Проверка и завершение
+## Finish
 
-Из корня проекта: `python Scripts/agent.py doctor`, затем подходящая `verify fast` / `verify full`.
-Команды продукта задаются в `.agent/project.json`; отсутствие настроенных проверок явно сообщается.
-Для документации: `python Scripts/agent.py sync`; для диагностики актуальности без записи: `python Scripts/agent.py status`.
-Дату и отпечатки сверки обновляй через `attest <документ> --reviewed` только после фактической проверки текста по коду.
-В режиме анализа не записывай файлы; стандартный Stop-hook только проверяет и не исправляет их.
+Analysis is read-only. Source evidence suffices for lookups. Run `python Scripts/agent.py doctor` for setup or environment issues.
+After edits choose `verify fast --compact`, `verify full` or `verify affected --path <file>` for all mapped paths.
+Test authoring preferences do not waive existing checks. Review the diff against the task. For tight boundaries see [scope](Docs/agent-rules/OPERATIONS.md).
+Use `status --compact` for diagnostics, `sync` after documentation changes and `attest <doc> --reviewed` only after real source review.
+Report results, checks and material limitations. Missing product checks or unavailable tools mean unverified.

@@ -14,10 +14,10 @@ def split(text):
         return {}, text
     end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
     if end is None:
-        raise ValueError("Frontmatter не закрыт разделителем ---")
+        raise ValueError("Missing closing --- in frontmatter")
     meta = yaml.safe_load("".join(lines[1:end])) or {}
     if not isinstance(meta, dict):
-        raise ValueError("Frontmatter должен быть YAML mapping")
+        raise ValueError("Frontmatter must be a YAML mapping")
     return meta, "".join(lines[end + 1:]).lstrip("\n")
 
 

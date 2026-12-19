@@ -1,24 +1,22 @@
-# Пути документов считаются от Docs/, code: в документе — от корня проекта.
-# Замените title и side при адаптации; несуществующие корни кода не добавляйте.
-title: Новый проект
+# Document keys and scan roots start at Docs/. Document code paths start at the repository root.
+title: New project
 side: standalone
 domains:
   Project:
-    title: Проект
-    hint: назначение, архитектура, источники истины и проверки
+    title: Project
+    hint: purpose, architecture, sources of truth and checks
   Memory:
-    title: Память
-    hint: долгоживущие решения и незавершённая работа
+    title: Memory
+    hint: lasting decisions and unfinished work
 
-# Индексатор символов поддерживает C#. Например, ../Assets/Scripts или ../src.
-# Пустой список работает в новом репозитории без исходников.
+# Example C# source root after adaptation: ../Assets/Scripts
 symbols_index:
   roots: []
 coverage:
   min_files: 1
   code: []
 
-# Необязательно: связанный репозиторий; пути считаются от Docs/.
+# Optional paired documentation
 # counterpart:
 #   side: server
 #   root: ../../related-repository/Docs
@@ -27,16 +25,16 @@ coverage:
 docs:
   PROJECT.md:
     domain: Project
-    hint: стартовая карта продукта; заполнить по реальному проекту
+    hint: starting map of the product and its main scenarios
   ARCHITECTURE.md:
     domain: Project
-    hint: границы модулей, поток данных, контракты и ключевые файлы
+    hint: module boundaries, data flow, contracts and key files
   Memory/DECISIONS.md:
     domain: Memory
-    hint: причины действующих архитектурных решений
+    hint: reasons behind current architectural decisions
   Memory/HANDOFF.md:
     domain: Memory
-    hint: продолжить незавершённую задачу в следующей сессии
+    hint: resume unfinished work in the next session
 
-# Необязательные каталоги данных, фикстур и миграций; не копируйте реальные данные сюда.
+# Optional data directories, fixtures and migration files. Never copy production data here.
 data: {}

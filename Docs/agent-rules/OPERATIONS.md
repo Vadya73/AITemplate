@@ -1,78 +1,83 @@
-# Исполняемые проверки агента
+# Agent CLI reference
 
-Все команды запускаются из корня проекта с Python 3.10+ и установленным PyYAML.
-Секреты и машинные пути в конфигурацию не добавляются; необходимые значения берутся из окружения по правилам конкретного проекта.
+Run `python Scripts/agent.py <command>` from the project root with Python 3.10+ and PyYAML.
+Review executable project commands before first use. Never put secrets in configuration.
 
-## Команды
+| Command | Behavior |
+|---|---|
+| init | Ask for [preferences](SETUP.md) and save them in the project |
+| init --show | Read saved choices or display unsaved defaults |
+| init --defaults | Fill missing choices, preserving saved ones |
+| doctor [--strict] [--json] | Inspect environment, metadata, adaptation and settings. Strict treats warnings as errors |
+| context "topic" | Rank glossary entries, C# symbols, document metadata, headings and code paths |
+| impact src/file.py | Find explicitly linked docs and checks by path |
+| status [--compact] [--domain Project] | Inspect review fingerprints and Git history, including nested files. Default output is JSON |
+| sync | Rebuild derived frontmatter and indexes, writing only changes |
+| attest Docs/page.md --reviewed | Record a completed review and code hashes, then sync |
+| verify fast | Check documentation, links, skills and fast product steps |
+| verify full | Include fast, full and enabled tooling tests |
+| verify affected --path src/file.py | Select applicable fast steps. Repeat --path for every affected file |
 
-| Команда `python Scripts/agent.py ...` | Назначение | Запись в проект |
-|---|---|---|
-| `doctor` / `doctor --json` | Окружение, схема конфигурации, готовность адаптации | Нет |
-| `doctor --strict` | То же, предупреждения считаются ошибкой | Нет |
-| `verify fast` | Индексы, ссылки, skills, быстрые команды продукта | Только возможные побочные эффекты явно настроенных команд продукта |
-| `verify full` | Fast и полные команды продукта; тесты инфраструктуры при `tooling_tests: true` | То же |
-| `sync` | Пересобрать документацию | Только изменившиеся источники frontmatter и результаты |
-| `status` | Актуальность по отпечаткам и текущая Git-диагностика в stdout | Нет |
-| `attest Docs/example.md --reviewed` | Записать факт завершённой сверки текста с кодом и пересобрать индекс | Да |
+## Search
 
-Коды `verify`: 0 — выбранный набор прошёл, 1 — ошибка, 2 — продуктовые проверки выбранного профиля отсутствуют.
-У исходного шаблона нет приложения; его профиль проверяет именно инфраструктуру.
-В исходном шаблоне full всегда включает тесты инструментов; в игровом проекте они включаются отдельно при изменении инфраструктуры.
-В установленном проекте отсутствие команд продукта не превращается в успешную проверку продукта.
-`status` — диагностика, а не оценка качества текста; отсутствие Git не мешает статической проверке отпечатков.
+Context and impact read local indexes without opening source files. Use `--limit 6 --budget 1500` to tune output.
+Limits are 1–100 results and 64–50000 characters including LF. Search splits camel case and matches words case-insensitively.
+Try alternate terms for inflected words. Confirm definitions, references and public consumers with targeted search or an IDE.
+A stale label reflects the last sync. Missing matches do not establish that no dependency exists.
+Use status for current diagnostics. Git history can be incomplete. Hash equality cannot verify prose or undeclared dependencies.
 
-## Конфигурация команд
+## Scope
 
-В `.agent/project.json` массивы `verification.fast` и `verification.full` содержат объекты с `name`, `argv`, необязательными `cwd` и `timeout_seconds`.
-Пример безопасной проверки в проекте с соответствующим Python-тестом:
+From a Git root with an existing HEAD, use a unique task ID of 1–64 letters, digits, hyphens or underscores.
+
+```powershell
+python Scripts/agent.py scope start fix42 --allow src/shop --allow tests/test_shop.py
+python Scripts/agent.py scope check fix42
+```
+
+Paths are literal, repository-relative and include descendants. Named snapshots in `~/.cache/agent-scopes/` contain Git state, paths and hashes.
+Start never overwrites a snapshot. Remove obsolete snapshots when no longer needed.
+Check compares staged, unstaged and untracked changes. Exit 1 indicates an error or out-of-scope edits.
+Review files in review_preexisting even after success. HEAD changes invalidate the comparison.
+Concurrent changes are included. Ignored files and reads are invisible. Scope neither blocks actions nor rolls them back.
+
+## Executable checks
+
+In `.agent/project.json`, verification.fast and verification.full are arrays of trusted steps. Example for an existing Python test:
 
 ```json
 {
-  "name": "Focused tests",
+  "name": "Feature tests",
+  "paths": ["src/feature", "tests/test_feature.py"],
   "argv": ["{python}", "-B", "-m", "unittest", "tests.test_feature"],
   "cwd": ".",
   "timeout_seconds": 60
 }
 ```
 
-Это пример формата, не готовая команда любого проекта.
-Список аргументов запускается без shell; `{python}` заменяется текущим интерпретатором, `{root}` — корнем проекта.
-Рабочий каталог должен находиться внутри проекта.
-Для `.cmd`/`.bat` на Windows нужен явный подходящий исполнитель; предпочтительнее непосредственно исполняемый CLI или Python/Node-скрипт.
-Не добавляй в проверку миграции, релиз, публикацию и операции с БД.
-Настроенные команды считаются доверенным кодом проекта, поэтому просматривай их перед первым запуском в неизвестном репозитории.
+Only name and argv are required. Arguments run without a shell. Use a suitable interpreter for batch files.
+The runner substitutes {python} and {root}. The working directory must stay inside the project.
+Never configure migrations, database connections, publication or releases as checks.
+Steps without paths always run in their profile. For affected checks, any unmapped input triggers all fast steps.
+Keep shared checks global. Fast and full always ignore path filtering. Use broader checks for shared dependencies.
+All profiles include infrastructure checks. The release also validates its manifest and always runs tooling tests in full.
+Installed projects opt into tooling tests with verification.tooling_tests. Additional commands may have side effects.
+Exit 0 means the selected checks passed, 1 indicates failure, 2 means missing product checks in an installation.
+Use --compact for shortened output per step. Add --log ../unique.log to save completed output in a new UTF-8 file outside the project.
+Logs may contain secrets. Never infer absence of warnings from a shortened report.
 
-## Завершённость задачи
+## Stop hook
 
-До реализации существенной задачи зафиксируй ожидаемый результат и способ проверки.
-После изменения запусти соответствующий профиль или более узкую реальную проверку, если общий профиль избыточен.
-В отчёте различай выполненные команды, их результаты, недоступные проверки и незавершённые требования.
-Проверка документации не подтверждает работу приложения, а наличие тестов не означает их запуск.
+Claude settings point to a check-only hook. Verify registration in the actual client.
+Configure hook.mode as check or off. The hook never runs sync. By default it reports issues.
+With enforce enabled it can block Stop once. A repeated stop_hook_active event avoids a blocking loop.
+Successful checks can be cached in the system temp directory using paths, sizes and modification times.
+The hook still scans inputs. Disable hook.cache or run verify after restoring files with unchanged size and timestamps.
+Manual checks and CI bypass this cache. Group timeouts are positive seconds up to 1800.
+Use environment permissions to enforce access limits. Markdown and shell matching cannot protect credentials.
 
-## Hook
+## Releases
 
-В `hook` поддерживаются `mode: check|off`, `enforce: false|true`, `cache: true|false`, `timeout_seconds`.
-По умолчанию hook проверяет только документацию и не запускает команды продукта.
-При ошибке он выводит сообщение; при `enforce: true` возвращает JSON-блокировку Stop.
-Повторное событие с `stop_hook_active: true` получает сообщение без новой блокировки, чтобы не зациклить агента.
-Ошибки конфигурации и запуска показываются пользователю; они не маскируются под успех.
-
-Кеш хранит только успешный результат и ключ по путям, размерам и времени изменения входов, включая индексируемый код и результаты.
-Он лежит вне репозитория в системном временном каталоге и не содержит текстов исходников.
-При восстановлении файлов с сохранением размера и mtime отключи кеш или выполни `verify fast`; ручная проверка и CI не используют этот кеш.
-Автоматического `sync` нет: эта запись выполняется явно внутри задачи с разрешёнными изменениями.
-
-## Границы доступа
-
-Правило Markdown само по себе не является техническим запретом.
-Для обязательного ограничения доступа к БД/секретам используй права окружения, отсутствие ненужных credentials и соответствующие ограничения установленного агента.
-Шаблон не переносит универсальные разрешения и не объявляет регулярное выражение над shell-командой надёжной защитой.
-
-## Выпуск и обновление шаблона
-
-`template.json` фиксирует версию, явный перечень payload, политику владения и SHA-256 каждого файла.
-`managed` — общие инструменты и правила; `seed` — начальные проектные настройки, знания и производные индексы.
-Установщик сравнивает входящую версию с baseline receipt и текущим файлом, проверяет весь план до записи и не удаляет устаревшие файлы автоматически.
-Для изменения и upstream, и локальной версии требуется ручное объединение.
-`--accept-merged <путь>` означает явное подтверждение уже выполненного объединения и сохраняет его локальное содержимое.
-После обновления выполни `sync` и проверки проекта; миграции формата проектных настроек при необходимости выполняются отдельно.
+See [installation and upgrades](SETUP.md). The release manifest contains a version, ownership and SHA-256 per path.
+Managed tools can update against the receipt baseline. Seed files belong to the destination.
+Local edits are checked again before writes. The installer does not automatically delete retired files or restore local deletions.

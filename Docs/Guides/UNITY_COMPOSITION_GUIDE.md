@@ -1,66 +1,34 @@
-# Композиция и компонентный подход в Unity
+# Unity composition guide
 
-Переносимая выжимка пользовательского руководства Unity Way.
-Примеры исходных игр и зависимости от их классов исключены.
-Это рекомендации для Unity, а не описание уже существующей архитектуры нового проекта.
+## Split a feature
 
-## Основные принципы
+Describe the feature in one sentence. Identify state owners, inputs, conditions, actions, outputs and lifetime.
+Separate decisions from execution so AI, player input and tests can invoke the same action.
+Keep Unity adapters thin. Put reusable decisions in ordinary classes when that simplifies testing.
 
-Один компонент отвечает за одну возможность: движение, здоровье, обнаружение цели, cooldown, звук или визуальную реакцию.
-Объект-координатор хранит явные зависимости и связывает возможности; предметную логику держи в компонентах или обычных C#-классах.
-Игрок и AI могут вызывать один и тот же API действия, отличаясь источником команд.
-Общие интерфейсы нужны там, где есть несколько реализаций и реальная граница ответственности.
+For a door, the controller interprets input. An access policy decides whether the door can open.
+The door owns state and publishes changes. Audio and animation react independently.
+Keep a direct method call when an action needs an immediate result.
 
-## SOLID на практике
+## Apply SOLID deliberately
 
-| Принцип | Практическое правило |
-|---|---|
-| SRP | Ввод, применение действия, проверка условий и эффекты не становятся одним большим контроллером. |
-| OCP | Добавляй условия и реакции через существующие точки расширения вместо цепочки проверок конкретных классов. |
-| LSP | Реализация интерфейса сохраняет его контракт и ожидаемые побочные эффекты. |
-| ISP | Предпочитай узкие роли вроде `IDamageable` большому интерфейсу персонажа. |
-| DIP | Предметная логика зависит от контракта; конкретные ссылки назначаются в точке сборки. |
+Give each component one reason to change. Add behaviors through composition when variants are real.
+A substitute must preserve its contract. Keep interfaces small and depend on the capability a caller needs.
+Choose inheritance for genuine substitutability or a shared algorithm with explicit variation points.
+Avoid inheritance solely to share fields. Avoid abstractions without a current use.
 
-## Декомпозиция фичи
+## Dependencies and events
 
-1. Опиши результат одним предложением и зафиксируй сценарии и ограничения.
-2. Выдели аспекты: ввод, поиск цели, физика, условия, cooldown, состояние, визуальные эффекты, звук.
-3. Проверь существующие компоненты прежде, чем создавать новые.
-4. Определи владельца состояния и публичный API каждого аспекта.
-5. Определи события и время жизни связей.
-6. Собери зависимости в координаторе и проверь, что действие работает с разными источниками команд.
+Assign stable references in the Inspector or through the project's composition root. Validate required references early.
+Cache lookups outside hot paths. Serialize private settings and expose intent through commands and read-only state.
+Define event ownership, subscription lifetime, ordering and cleanup. Avoid hidden global state and circular event chains.
+For pooled objects test repeated enable, disable and reuse. Reset transient state and cancel pending work at the correct lifetime boundary.
 
-Не превращай каждый метод в отдельный компонент: деление оправдано самостоятельной ответственностью и жизненным циклом.
+## Checklist
 
-## Зависимости и события
-
-Inspector связывает конкретные Unity-компоненты; доменная логика может получать зависимости через конструктор или явную инициализацию.
-Компонент действия не должен знать все возможные причины запрета действия.
-Если уже есть механизм предикатов вроде `AddCondition(Func<bool>)`, координатор добавляет условия извне.
-Условия, захватывающие временный объект, должны удаляться вместе с ним.
-
-В `Awake` задавай постоянные зависимости и условия.
-В `OnEnable` подключай реакции событий, в `OnDisable` отключай их.
-При другом lifetime выбирай симметричную пару и учитывай повторное включение объекта и pooling.
-Не создавай циклическую цепочку событий без явного владельца перехода состояния.
-
-## Композиция или наследование
-
-Композиция подходит, когда поведение нужно комбинировать независимо.
-Наследование подходит для настоящего отношения `is-a` или Template Method с общим устойчивым алгоритмом.
-Повтор одного метода и желание «сэкономить несколько строк» не являются достаточной причиной вводить базовый `MonoBehaviour`.
-Число наследников и процент общего кода сами по себе не доказывают правильность наследования.
-
-## Практический чек-лист
-
-- У каждого компонента одна ясная причина изменения.
-- Ввод и AI отделены от выполнения действия.
-- Настраиваемые поля приватные и сериализованные, ссылки назначены явно.
-- Поиск компонентов не выполняется каждый кадр.
-- Подписки и временные условия освобождаются.
-- Между физикой 2D и 3D нет случайного смешения API.
-- Эффекты и звук реагируют на событие, а не определяют исход действия.
-- Проверены повторное включение, отключение, уничтожение и повторное использование объекта.
-- Комментарии описывают неочевидную причину; очевидное выражено именами.
-
-См. также [правила Unity](../agent-rules/UNITY.md) и [паспорт проекта](../agent-rules/PROJECT.md).
+- Each component has a clear responsibility and owner.
+- Input and AI can change independently of execution.
+- Dependencies are visible. Events do not duplicate or leak subscriptions.
+- Conditions, failure paths and state transitions have focused checks.
+- Prefab overrides, serialization and actual Editor behavior are preserved.
+- Names explain actions. Comments explain unusual constraints.

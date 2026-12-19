@@ -26,7 +26,7 @@ def main():
         from agentlib.hook import check
         message = check(root, payload)
     except Exception as error:
-        message = {"systemMessage": f"Ошибка проверки документации, файлы не изменены: {error}"}
+        message = {"systemMessage": f"Documentation check failed, files unchanged: {error}"}
     if message:
         print(json.dumps(message, ensure_ascii=True))
 

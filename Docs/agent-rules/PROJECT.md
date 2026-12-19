@@ -1,64 +1,41 @@
-# Паспорт проекта и локальные правила
+# Project profile
 
-Этот файл заполняется заново для каждого проекта.
-Здесь нет унаследованных версий, SDK и архитектуры исходного проекта.
-Пустые значения не являются фактами и не блокируют независимую работу.
+Fill this in from the destination. Blank fields are unknown. Do not block unrelated work on them.
+See [setup](SETUP.md) and [commands](OPERATIONS.md). Keep preferences in .agent/preferences.json.
 
-## Назначение и границы
+## Scope
 
-- Название: не задано.
-- Продукт и основные сценарии: не заданы.
-- Платформы и окружения: не заданы.
-- Состояние релиза и требования обратной совместимости: не установлены.
-- Связанные репозитории, их роли и относительные пути: не заданы.
+- Product, users, scenarios and platforms: unknown
+- Release state, compatibility promises and related repositories: unknown
 
-## Стек и архитектура
+## Architecture
 
-- Языки и версии, подтверждённые файлами проекта: не установлены.
-- Движок/фреймворк и источник версии: не установлены.
-- Пакеты и SDK, фактически установленные в проекте: не установлены.
-- Точки входа и порядок инициализации: не установлены.
-- Модули, пространства имён и границы ответственности: не установлены.
-- Источники истины для данных, конфигурации и переводов: не установлены.
-- DI, события, таймеры, UI и загрузка ресурсов: следовать существующим решениям после их изучения.
-- Запрещённые для новых функций legacy-подсистемы: не заданы.
+- Languages, runtimes, engine versions and evidence: unknown
+- Installed packages, tools, entry points and startup order: unknown
+- Modules, responsibilities and allowed dependencies: unknown
+- Data, configuration and translation owners: unknown
+- DI, events, timers, UI, assets and legacy restrictions: follow verified existing patterns
 
-## Команды и проверки
+## Commands
 
-Заполняй только проверенными командами, указывай рабочий каталог и необходимые переменные окружения.
-Не запускай выдуманную команду сборки из примера.
+Store executable argv in .agent/project.json. Record purpose, working directory, environment requirements and last check here.
+Set project.name, project.kind and project.configured after adaptation.
 
-| Действие | Команда / инструмент | Рабочий каталог | Статус проверки |
-|---|---|---|---|
-| Сборка приложения | не задано | не задано | не проверено |
-| Тесты | не задано | не задано | не проверено |
-| Линтер / форматирование | не задано | не задано | не проверено |
-| Генерация кода | не задано | не задано | не проверено |
-| Индекс документации | `python Docs/_brain/build.py` | корень проекта | проверить после переноса |
-| Проверка документации без записи | `python Docs/_brain/build.py --check` | корень проекта | проверить после переноса |
-| Диагностика окружения | `python Scripts/agent.py doctor` | корень проекта | проверить после переноса |
-| Быстрые / полные проверки | `python Scripts/agent.py verify fast` / `verify full` | корень проекта | настроить команды продукта |
+| Task | Command | Status |
+|---|---|---|
+| Product build, tests, lint, formatting and code generation | Unknown | Unverified |
+| Environment | `python Scripts/agent.py doctor` | Check after installation |
+| Documentation | `python Scripts/agent.py sync` | Check after installation |
+| Verification | `python Scripts/agent.py verify fast` or `verify full` | Configure trusted product commands |
 
-Машиночитаемый источник исполняемых команд — `.agent/project.json`; паспорт объясняет их назначение и ограничения.
-Схема аргументов и коды возврата: [OPERATIONS](OPERATIONS.md).
-После завершения адаптации укажи `project.name`, `project.kind` и `project.configured: true`.
+## Local exceptions
 
-## Локальные соглашения
+Record branch and commit conventions, stable IDs, generated files and owners, approved generators, localization and serialization.
+Ask about consequential side effects before running unknown generators. Remove resolved questions.
 
-- Именование веток, коммитов и номера задач: не задано; следовать существующей истории после изучения.
-- Особые правила API, сериализации, идентификаторов и сохранений: не заданы.
-- Сгенерированные файлы и команды их обновления: не заданы.
-- Нужна ли отдельная авторизация на конкретный генератор: не задано; уточнить, если его побочные эффекты неясны.
-- Локализация: не задана; не предполагать наличие I2, Google Sheets или конкретного языка продукта.
-- Исключения из общих правил: отсутствуют.
+## Knowledge base
 
-## Настройка Second Brain
-
-В `Docs/_brain/brain.yaml` задать заголовок, роль репозитория, домены, документы и реальные корни исходников.
-Пути `symbols_index.roots` и `coverage.code[].root` считаются от `Docs/`; пути `code:` в документах — от корня проекта.
-Индекс символов встроенного генератора поддерживает C#; для других языков используй `rg` или подключи отдельный индексатор.
-Не добавляй глобальный корень проекта, vendor-код, `Library`, `Temp`, `Packages` и другие кэши в сканирование.
-
-## Открытые вопросы
-
-Записывай только вопросы, влияющие на текущую работу; закрытые вопросы удаляй или превращай в подтверждённые правила.
+Configure title, side, domains, docs and real source roots in Docs/_brain/brain.yaml.
+Symbol and coverage roots start at Docs/. Document code paths start at the project root.
+Index narrow source trees only. Exclude vendor code, Library, Temp, Packages and caches.
+The bundled symbol index supports C#. Use targeted search or an existing language server for other languages.

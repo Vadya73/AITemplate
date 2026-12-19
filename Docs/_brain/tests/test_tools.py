@@ -9,7 +9,7 @@ from unittest.mock import patch
 from test_brain import Fixture, SOURCE
 
 sys.path.insert(0, str(SOURCE / "Scripts"))
-from agentlib.common import brain
+from agentlib.common import brain, run
 from agentlib.install import apply, plan
 
 
@@ -50,7 +50,7 @@ class ToolTests(Fixture):
         self.build("--check")
         path.write_bytes(b"class Changed {}\n")
         self.build("--check", expected=1)
-        self.assertIn("Содержимое кода изменилось", self.run_python("Scripts/agent.py", "status"))
+        self.assertIn("Source changed", self.run_python("Scripts/agent.py", "status"))
 
     def test_doctor_reports_unconfigured_project_and_missing_product_checks(self):
         marker = self.root / "template.json"
@@ -80,7 +80,7 @@ class ToolTests(Fixture):
             marker.unlink()
         self.build()
         self.project_config(lambda cfg: cfg["verification"].update(fast=[{"name": "Bad cwd", "argv": ["{python}", "-c", "pass"], "cwd": ".."}]))
-        self.assertIn("Рабочий каталог вне проекта", self.run_python("Scripts/agent.py", "verify", "fast", expected=1))
+        self.assertIn("Working directory outside project", self.run_python("Scripts/agent.py", "verify", "fast", expected=1))
 
     def test_hook_enforcement_and_loop_guard_do_not_mutate_project(self):
         self.build()
@@ -118,7 +118,7 @@ class ToolTests(Fixture):
         with patch.object(hook, "run", side_effect=subprocess.TimeoutExpired("check", 1)):
             result = hook.check(self.root, {})
         self.assertEqual(result["decision"], "block")
-        self.assertIn("Не удалось", result["reason"])
+        self.assertIn("Check failed", result["reason"])
 
     def test_update_preserves_seeds_and_detects_simultaneous_edits(self):
         self.refresh("2.0.0")
@@ -126,6 +126,8 @@ class ToolTests(Fixture):
         target.mkdir()
         apply(plan(self.root, target))
         memory = target / "Docs/Memory/HANDOFF.md"
+        prefs = target / ".agent/preferences.json"
+        prefs.write_bytes(b'{"language":"ru","tests":"on-request"}')
         memory.write_text("My ongoing task", encoding="utf-8")
         managed = self.root / "Docs/agent-rules/WORKFLOW.md"
         managed.write_text(managed.read_text(encoding="utf-8") + "\nNew shared convention.\n", encoding="utf-8")
@@ -134,6 +136,7 @@ class ToolTests(Fixture):
         self.assertFalse(planned["conflicts"])
         apply(planned)
         self.assertEqual(memory.read_text(encoding="utf-8"), "My ongoing task")
+        self.assertEqual(prefs.read_bytes(), b'{"language":"ru","tests":"on-request"}')
         self.assertIn("New shared convention", (target / "Docs/agent-rules/WORKFLOW.md").read_text(encoding="utf-8"))
         (target / "AGENTS.md").write_text("Local rules", encoding="utf-8")
         (self.root / "AGENTS.md").write_text("Upstream rules", encoding="utf-8")
@@ -164,7 +167,17 @@ class ToolTests(Fixture):
         self.refresh("2.0.0")
         from agentlib.evals import prepare, score
         output = Path(self.temp.name) / "evaluation"
-        self.assertEqual(prepare(self.root, output, "baseline", "fixture-model"), 6)
+        self.assertEqual(prepare(self.root, output, "baseline", "fixture-model"), 8)
+        fix = output / "minimal-fix"
+        self.assertFalse(score(self.root, fix)["checks"]["document"])
+        workspace = fix / "workspace"
+        result = run(workspace, ["{python}", "-B", "Scripts/agent.py", "attest",
+                                 "Docs/win-condition.md", "--reviewed"])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(score(self.root, fix)["checks"]["document"])
+        with (workspace / "src/logic.py").open("a", encoding="utf-8") as handle:
+            handle.write("# changed\n")
+        self.assertFalse(score(self.root, fix)["checks"]["document"])
         case = output / "lookup"
         self.assertFalse(score(self.root, case)["passed"])
         (case / "answer.md").write_text("WIN_THRESHOLD in src/settings.py", encoding="utf-8")

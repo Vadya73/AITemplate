@@ -38,16 +38,16 @@ def metadata(body, manual):
     for key in FIELDS:
         values = manual.get(key) or []
         if not isinstance(values, list):
-            raise ValueError(f"{key}: ожидается YAML-массив")
+            raise ValueError(f"{key}: expected a YAML array")
         if any(not isinstance(value, (str, int)) or isinstance(value, bool) for value in values):
-            raise ValueError(f"{key}: допустимы только строки и числа")
+            raise ValueError(f"{key}: expected strings or numbers")
         result[key] = {str(value) for value in values}
     result["code"] |= set(re.findall(r"`((?:Assets|src|Source|Scripts|app|lib|tests)/[^`\n]+\.[A-Za-z0-9]+)`", body))
     result["resources"] |= set(re.findall(r"\bResId\.([A-Z][A-Z_0-9]*)", body))
     result["protocol_keys"] |= set(re.findall(r"\[Key\((\d+)\)\]", body))
     result["handlers"] |= set(re.findall(r"\b[A-Z][A-Za-z0-9]*(?:Handler|Repository|Service)\b", body))
     if any(not value.isdigit() for value in result["protocol_keys"]):
-        raise ValueError("protocol_keys: ожидаются неотрицательные номера")
+        raise ValueError("protocol_keys must be nonnegative integers")
     return {key: sorted(values, key=int) if key == "protocol_keys" else sorted(values)
             for key, values in result.items()}
 

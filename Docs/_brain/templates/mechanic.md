@@ -10,38 +10,31 @@ protocol_keys: []
 handlers: []
 ---
 
-# Название механики или подсистемы
+# Subsystem name
 
-Кратко: назначение, границы ответственности и реализация, которую описывает документ.
-Это заготовка; копировать её в `Docs/`, заполнить по коду и зарегистрировать в `brain.yaml`.
-Пустые массивы можно удалить, если они не нужны.
+Describe scope and ownership. Copy into Docs/, fill from code and register in brain.yaml.
+Remove unused optional arrays.
 
-## Краткое описание и сценарии
+## Summary and scenarios
 
-Участники, входные данные, результат, ошибочные и повторные вызовы.
+Actors, inputs, outputs, failures and repeated calls.
 
-## Поток данных и контракты
+## Data flow and contracts
 
-Точки входа, последовательность вызовов, состояние, сериализация и внешние зависимости.
-Числовые ключи протокола имеют смысл внутри своего типа, а не глобально.
+Entry points, call sequence, state, serialization, dependencies and type-scoped keys.
 
-## Инварианты и ловушки
+## Invariants and pitfalls
 
-Что нельзя нарушать и почему; подтверждённые ловушки отмечать отдельной строкой с маркером предупреждения.
+Explain constraints and reasons. Mark each confirmed pitfall with a warning symbol on its own line.
 
-## Хранилище и конфигурация
+## Key files
 
-Источник истины, формат, схема, ключи, ограничения; не подключаться к БД для заполнения документа.
-Перечислить известные по коду значения в соответствующих полях frontmatter.
+List project-relative paths and symbols with their responsibilities.
 
-## Что проверять
+## What to check
 
-Основной сценарий, границы, ошибки, отмена, повторный вход, обратная совместимость.
+Describe expected results, boundary cases and available tests.
 
-## Ключевые файлы
+## Related pages
 
-Реальные пути от корня репозитория, назначение файла; дополнительно перечислить пути в `code:` frontmatter.
-
-## Связанные документы
-
-Относительные ссылки на соседей и родителя; для парного репозитория использовать `server_doc:` / `client_doc:`.
+Link neighbors and parent. Use server_doc or client_doc for paired documentation.

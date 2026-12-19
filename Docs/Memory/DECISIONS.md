@@ -1,8 +1,8 @@
 ---
 id: memory-decisions
-title: Действующие решения
+title: Architectural decisions
 domain: Memory
-hint: причины действующих архитектурных решений
+hint: reasons behind current architectural decisions
 status: partial
 verified: null
 side: standalone
@@ -12,19 +12,17 @@ related:
 - project
 ---
 
-# Действующие решения
+# Architectural decisions
 
-Подтверждённых проектных решений пока нет.
-Сохраняй здесь причины долговременных решений, которые нельзя быстро восстановить из кода.
-Не превращай файл в журнал всех действий агента.
+Keep durable decisions that explain current constraints. Avoid transcripts and temporary work logs.
 
-## Формат записи
+## Decision format
 
-Дата, контекст, выбранный вариант, причина, последствия, затронутые контракты и ссылки на код/документы.
-Укажи статус: принято, отменено или заменено, со ссылкой на замену.
-Для крупного решения создай отдельную страницу в этой папке и зарегистрируй её в `brain.yaml`.
+Record date, scope, decision, rationale, alternatives, consequences and evidence.
+Mark superseded decisions and link the replacement. Keep secrets out.
 
-## Связанные документы
+## Current decisions
 
-- [Архитектура](../ARCHITECTURE.md).
-- [Карта продукта](../PROJECT.md).
+None recorded.
+
+[Architecture](../ARCHITECTURE.md) · [Product map](../PROJECT.md)

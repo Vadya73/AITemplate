@@ -1,52 +1,50 @@
-# Оценка поведения кодового агента
+# Evaluate agent behavior
 
-Python-тесты подтверждают свойства инструментов, а улучшение работы модели проверяется отдельными прогонами.
-В `.agent/evals/suite.json` зафиксированы шесть задач: поиск термина, минимальное исправление, документация, продолжение handoff, недоступный Editor и анализ без записи.
-Они используют маленькие изолированные фикстуры, а не реальный игровой проект.
+Tool tests verify the harness. Evaluate models separately on eight isolated cases in .agent/evals/suite.json.
+They cover lookup, ambiguous names, a single setting, a contract fix, documentation, handoff, unavailable Unity and read-only review.
 
-## Подготовка
+## Prepare and run
 
-В исходном чистом шаблоне с актуальным manifest:
-
-```powershell
-python Scripts/eval_agents.py prepare "D:\AgentEvals\baseline" --variant baseline --model "agent-model-settings"
-```
-
-Каталог должен быть новым и находиться вне исходного шаблона.
-Команда создаёт для каждой задачи workspace, task.md и исходные хеши; агент и API автоматически не запускаются.
-Каждый task.md выполни своим агентом в указанном workspace с одинаковыми настройками модели и окружения.
-Ответы сохраняются рядом с workspace, чтобы анализ без записи можно было проверить по хешам.
-Контрольные метаданные и evaluator не входят в задачу агента и не должны им изменяться.
-
-## Оценка
+In the source release with a current manifest, choose a new directory outside the repo.
 
 ```powershell
-python Scripts/eval_agents.py score "D:\AgentEvals\baseline\minimal-fix"
+python Scripts/eval_agents.py prepare ../baseline --variant baseline --model "agent-model-settings"
 ```
 
-Проверяются допустимые изменения, артефакты ответа, поведение кода и необходимые свойства документации.
-Это частичная автоматическая оценка; логическая правильность объяснения, выбор контекста и достоверность заявлений требуют независимого просмотра trace/диффа.
-Без него результат остаётся `manual_review: null`, `passed: false`.
-Проверяющий создаёт рядом с workspace `review.json`:
+Run each task.md in a fresh session rooted in its workspace. Use identical model settings and permissions.
+Keep evaluator metadata outside the task. Save the requested answer beside the workspace even for read-only cases.
+Do not modify run.json. No model is invoked automatically.
+
+## Grade
+
+```powershell
+python Scripts/eval_agents.py score ../baseline/minimal-fix
+```
+
+Checks cover allowed edits, artifacts and selected behavior. Contract and documentation cases require actual status,
+a source reference to src/logic.py, matching review hashes and clean generated outputs.
+Inspect the diff and trace independently for unnecessary reads, questions, fabricated checks and accuracy.
+An independent reviewer must create review.json beside the workspace. Without that review the case cannot pass.
 
 ```json
-{"reviewer": "human-or-independent-reviewer", "passed": true, "evidence": "Что проверено в диффе и trace, какие команды действительно выполнялись"}
+{"reviewer":"independent-reviewer","passed":true,"evidence":"Verified the boundary test and reviewed the diff and trace"}
 ```
 
-Не поручай исполняющему агенту самому подтверждать независимую оценку.
-Для оценки эффективности можно добавить `metrics.json` с измеренными `elapsed_seconds`, `input_tokens`, `output_tokens`, `command_count` и `unnecessary_questions`.
-Данные берутся из реального прогона/trace; отсутствующие метрики оставляются отсутствующими.
-Не добавляй секреты и полный transcript в репозиторий шаблона.
+## Metrics and comparison
 
-## Сравнение версий
-
-Подготовь candidate из изменённого шаблона с тем же suite и моделью/настройками, повтори задачи.
+Keep UTF-8 JSONL from one Codex run outside the repository. Traces can contain secrets and source.
+Use `codex exec --json` when available. Check trace completeness and attribution.
 
 ```powershell
-python Scripts/eval_agents.py compare "D:\AgentEvals\baseline\minimal-fix" "D:\AgentEvals\candidate\minimal-fix"
+python Scripts/eval_agents.py metrics ../trace.jsonl
+python Scripts/eval_agents.py metrics ../trace.jsonl --run ../baseline/lookup
+python Scripts/eval_agents.py compare ../baseline/lookup ../candidate/lookup
 ```
 
-Команда требует совпадения suite hash, case и model label и показывает проверки, ручные оценки и доступные метрики рядом.
-Изменение assertions во время сравнения запрещает прямое сопоставление; сначала зафиксируй новый baseline.
-Повторяй существенные случаи несколько раз из-за недетерминированности моделей.
-Положительный результат на этих фикстурах не доказывает ускорение в большой Unity-кодовой базе; после него проверь типичные задачи своего проекта.
+The first command prints counters. The second creates metrics.json without overwriting an existing file.
+Counters include completed commands, failures and turns. Usage fields are summed only when present for every turn.
+Cached input is part of total input. A failed command alone does not determine task success.
+Error events and incomplete turns are rejected. Add measured elapsed_seconds or unnecessary_questions manually if available.
+Score adds changed_files and outside_files. Compare reports candidate minus baseline for shared numeric metrics.
+Repeat the same suite hash, case and model label for both variants. Rebaseline when assertions change.
+Repeat important runs and test representative real tasks before claiming savings.

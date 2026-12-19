@@ -1,6 +1,6 @@
 ---
 name: adapt-project
-description: Adapt this agent template to an existing repository, establishing project facts and executable verification commands.
+description: Install, upgrade or adapt the agent template, collect user preferences and configure verified project commands.
 ---
 
 Follow the [project adaptation workflow](../../../.agent/workflows/adapt-project.md).

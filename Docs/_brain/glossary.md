@@ -1,7 +1,6 @@
-# Глоссарий: термин пользователя → код
+# Glossary
 
-Добавляй строку только после установления соответствия в текущем проекте.
-Не придумывай имена классов для заполнения таблицы.
+Map the user's terms in any language to verified code names. Add only confirmed entries.
 
-| Русский термин | Имя в коде | Контекст и путь |
+| User term | Code name | Context and path |
 |---|---|---|

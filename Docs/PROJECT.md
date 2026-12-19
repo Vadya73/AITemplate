@@ -1,8 +1,8 @@
 ---
 id: project
-title: Карта продукта
+title: Product map
 domain: Project
-hint: стартовая карта продукта; заполнить по реальному проекту
+hint: starting map of the product and its main scenarios
 status: missing
 verified: null
 side: standalone
@@ -13,30 +13,22 @@ related:
 - memory-handoff
 ---
 
-# Карта продукта
+# Product map
 
-Шаблон ещё не адаптирован к проекту.
-Этот документ не подтверждает существование какой-либо функциональности.
+This template is not yet adapted. No product features are confirmed.
 
-## Краткое описание
+## Summary
 
-Заполнить: какую задачу решает продукт, кто его пользователь и каковы основные сценарии.
+Describe the product, its users and main scenarios.
 
-## Инварианты и источники истины
+## Invariants and sources of truth
 
-Заполнить: какие данные кому принадлежат, какие ограничения нельзя нарушать, где проверяется бизнес-правило.
-Технические версии и команды находятся в [паспорте проекта](agent-rules/PROJECT.md).
+Identify data owners, stable constraints and authoritative definitions.
 
-## Ключевые файлы
+## Key files
 
-После изучения исходников перечислить реальные пути и роли; добавить их в `code:` frontmatter.
+List verified entry points, configuration and checks.
 
-## Что проверять
+## Related pages
 
-Заполнить основные пользовательские сценарии, ошибки и границы поддерживаемых платформ.
-
-## Связанные документы
-
-- [Архитектура](ARCHITECTURE.md).
-- [Решения](Memory/DECISIONS.md).
-- [Продолжение работы](Memory/HANDOFF.md).
+[Architecture](ARCHITECTURE.md) · [Decisions](Memory/DECISIONS.md) · [Handoff](Memory/HANDOFF.md) · [Profile](agent-rules/PROJECT.md)

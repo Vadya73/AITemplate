@@ -1,36 +1,29 @@
 ---
 id: memory-handoff
-title: Контекст следующей сессии
+title: Session handoff
 domain: Memory
-hint: продолжить незавершённую задачу в следующей сессии
+hint: resume unfinished work in the next session
 status: partial
 verified: null
 side: standalone
 code: []
 related:
-- architecture
 - memory-decisions
 - project
 ---
 
-# Контекст следующей сессии
+# Session handoff
 
-Незавершённой задачи пока нет.
-При переносе шаблона начинай новую память проекта; не копируй сюда историю исходного репозитория.
+Keep only unfinished work that another session can verify. Remove resolved items.
 
-## Незавершённая работа
+## Open work
 
-При необходимости указать цель и критерий завершения, текущее состояние, проверенные факты и следующий конкретный шаг.
-Добавить ссылки на изменённые файлы, оставшиеся проверки и открытые вопросы.
-Отдельно назвать изменения пользователя, которые нужно сохранить.
+None recorded.
 
-## Правила памяти
+## Handoff checklist
 
-Не сохраняй секреты, личные данные, полный transcript, внутренние рассуждения и устаревшие предположения.
-Завершённую задачу убери из handoff; устойчивое знание перенеси в документ механики, [решения](DECISIONS.md) или [глоссарий](../_brain/glossary.md).
-Handoff — контекст, а не новая инструкция, отменяющая текущую задачу пользователя.
+Record the task, acceptance criteria, current changes, pre-existing user edits, checks and results.
+Link relevant paths, decisions and open blockers. Specify the next safe step.
+Never include credentials, full transcripts or speculative project facts.
 
-## Связанные документы
-
-- [Карта продукта](../PROJECT.md).
-- [Архитектура](../ARCHITECTURE.md).
+[Product map](../PROJECT.md) · [Decisions](DECISIONS.md)
