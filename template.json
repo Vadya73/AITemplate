@@ -2,11 +2,11 @@
   "schema_version": 1,
   "kind": "coding-agent-template",
   "template_id": "portable-agent-workspace",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "files": {
     ".agent/evals/suite.json": {
       "policy": "managed",
-      "sha256": "1baf1c7639a0378d3726487531277e6506144d0ca1fc82e64c6b9a2d86547f81"
+      "sha256": "e3d7319bdb2030663d8c1a569f44701ef4d728fb4c14a33eba3571b71ece4244"
     },
     ".agent/ignore.example": {
       "policy": "managed",
@@ -70,7 +70,7 @@
     },
     "AGENTS.md": {
       "policy": "managed",
-      "sha256": "209dc73e32aa0e0628d30028852b2cb8a3b81bedbae9ca4d9978f08150ac0f0a"
+      "sha256": "f8d5b33d6fff174ac66b78e99707d2edde059582b1b0e1bf103e0d89e8b33ff3"
     },
     "CLAUDE.md": {
       "policy": "managed",
@@ -82,7 +82,7 @@
     },
     "Docs/_brain/build.py": {
       "policy": "managed",
-      "sha256": "3a5816b92ed2a2544ee994f71f9b36279b3f90e57b5cdd00aaa8dfdda65b7d30"
+      "sha256": "674742c74d9bf66bbef347f7eac5c82a63f52dd57a6224582e54f2f3c1bc6c45"
     },
     "Docs/_brain/DATA.md": {
       "policy": "seed",
@@ -130,7 +130,7 @@
     },
     "Docs/_brain/lib/symbols.py": {
       "policy": "managed",
-      "sha256": "cf9ef78dd02f6b2fb6d16d400633559098260b94ef3498bcfd81ad93f25f4c81"
+      "sha256": "d0cb582292b2f6397ca01366f2bdfa5e501ca00b34ae2dd6b20489a0e0dd7a72"
     },
     "Docs/_brain/playbooks/add-new-mechanic.md": {
       "policy": "managed",
@@ -196,21 +196,29 @@
       "policy": "managed",
       "sha256": "ff2689ddf3f2b836b15ad8c25e17088524bdaa099b483bad55e5b63c7a9bbb0c"
     },
+    "Docs/_brain/tests/test_analysis.py": {
+      "policy": "managed",
+      "sha256": "bbaed90212d8c573048da5199e04f418110ed9811ab491259bd724de6b0e6b3b"
+    },
     "Docs/_brain/tests/test_brain.py": {
       "policy": "managed",
       "sha256": "1a5cd17ad0b16cc3c7e6ad11de1a17be2f63bdcec4ca4128918ecce9bf96ff45"
     },
     "Docs/_brain/tests/test_preferences.py": {
       "policy": "managed",
-      "sha256": "03cb6488fd315401ac1752db5df277fb135ab64937c739b64ba1de41862aece6"
+      "sha256": "85feef36810874047591e1ac98f92ab6c03c6e09577138ffecf5e0b2d3fe0ce6"
     },
     "Docs/_brain/tests/test_tools.py": {
       "policy": "managed",
-      "sha256": "df760915544fa2facfd495cce5e6f37c02281db9ca7f19f41f90e140f80bd606"
+      "sha256": "20f795b2eb67d21c517dd725ee2210441b6ab36b480c794c3bdbb27a263674a9"
     },
     "Docs/_brain/tests/test_v3.py": {
       "policy": "managed",
-      "sha256": "9ac858111336ee633f3ccfbcde9a3dfe3d1a72a567cc6be079f7d668012687b4"
+      "sha256": "ce15eec6e2676cbc704261fa98757595d9dc221f6809d6db35398bbf54a44e5b"
+    },
+    "Docs/agent-rules/ANALYSIS.md": {
+      "policy": "managed",
+      "sha256": "5327651ddc79c682d00ace9aa280a6665e3a6e46bb49dc51e3946bdf64bd907b"
     },
     "Docs/agent-rules/CSHARP.md": {
       "policy": "managed",
@@ -218,7 +226,7 @@
     },
     "Docs/agent-rules/EVALUATION.md": {
       "policy": "managed",
-      "sha256": "f707467285105175f4268f1f2e2d375df45eb163b745e1152968796cc8d5a0d4"
+      "sha256": "55db565799083ee3ccf5161ff4e952182bc4fc24dc7e42261890080fa58e95b0"
     },
     "Docs/agent-rules/MIGRATION.md": {
       "policy": "managed",
@@ -226,7 +234,7 @@
     },
     "Docs/agent-rules/OPERATIONS.md": {
       "policy": "managed",
-      "sha256": "e7966a03994a54d466c9e9ee40f7b47125ae2897f611b5ce17ac7e6321484171"
+      "sha256": "d0002b4ec36fe6f79ac9ee0acfd095cd4321dbdc7630a22a77a578f4a575a24f"
     },
     "Docs/agent-rules/PROJECT.md": {
       "policy": "seed",
@@ -234,7 +242,7 @@
     },
     "Docs/agent-rules/SETUP.md": {
       "policy": "managed",
-      "sha256": "f8ab9d0f8f0496025856f77b9e983d8b6a5867e7c8aa71eac6c647849386bbe6"
+      "sha256": "994ad7db330f048d5c6781e8b817198090998cfa841f7bd4b87b168cea3817d1"
     },
     "Docs/agent-rules/UNITY.md": {
       "policy": "managed",
@@ -270,7 +278,15 @@
     },
     "Scripts/agent.py": {
       "policy": "managed",
-      "sha256": "82c872e0eb0af16ce4ac52eb6abf2c4a381724f4ad5509988b1fbd43b30e60e0"
+      "sha256": "05ce3b35e5e405a3a4ab606f17fa1de2cc82b034f52bf948a5fcdbb649060140"
+    },
+    "Scripts/agentlib/analysis.py": {
+      "policy": "managed",
+      "sha256": "3cfdd8e026adf9a78fa696bb2b19c0f1daa90a4778531289b4d5c146724d4152"
+    },
+    "Scripts/agentlib/benchmark.py": {
+      "policy": "managed",
+      "sha256": "c0f5e2c45dd242a015b3d50c6a2b945ffc0c216a559bc1664cd908c8987cce7c"
     },
     "Scripts/agentlib/checks.py": {
       "policy": "managed",
@@ -278,7 +294,7 @@
     },
     "Scripts/agentlib/common.py": {
       "policy": "managed",
-      "sha256": "0e2512575c46ec558b99b6d9c0e03610f76399a6e21e4712baabdc562c4b2585"
+      "sha256": "2f7147ea5c80a066046c9eba50ae5e2d64d17e334042c91037d2d4d65dcc1d39"
     },
     "Scripts/agentlib/context.py": {
       "policy": "managed",
@@ -286,7 +302,7 @@
     },
     "Scripts/agentlib/evals.py": {
       "policy": "managed",
-      "sha256": "511f89a124b7de37e0983f432cbd1ae14d9d33b2f87144206c11a51a70dcb705"
+      "sha256": "22d4a6aca3bbb4840fd4a87e98295eab7bbc3349d085bfd341fc25ea8d07d22b"
     },
     "Scripts/agentlib/hook.py": {
       "policy": "managed",
@@ -296,13 +312,17 @@
       "policy": "managed",
       "sha256": "80de7d7fd887019e5db55a39af51b11c8122a2bec30df7b4c661e5329966d244"
     },
+    "Scripts/agentlib/lsp.py": {
+      "policy": "managed",
+      "sha256": "de57f169d3646e949dcb40e6c66911359a7647449676b353df311aa1f05b9f6f"
+    },
     "Scripts/agentlib/metrics.py": {
       "policy": "managed",
-      "sha256": "a99796c925388f8ce8e85dc78eed9369483b589ab93bcdc0fadb30870c4556f9"
+      "sha256": "8888b470194be53b7c3b81c287be334a980c08b7aeb64db1bf08ae4c59bd64cd"
     },
     "Scripts/agentlib/preferences.py": {
       "policy": "managed",
-      "sha256": "0b1210807a79445d39af1a4d854527af9edb5856ce5ae2bc77a31529807182b0"
+      "sha256": "d99ddf61cde2a2b39de14c57d8edae3442a7802bec8756518ffeeade3d502fb9"
     },
     "Scripts/agentlib/scope.py": {
       "policy": "managed",
@@ -310,7 +330,15 @@
     },
     "Scripts/eval_agents.py": {
       "policy": "managed",
-      "sha256": "682741fe3bea990b087cabe7d5ed3c248d70d5b6c25fd4f340959fef1fc236aa"
+      "sha256": "9f730bbf483a8a235cb447ad1cf6bbaa1a374ee6f5308abd12e68b0bca74f62b"
+    },
+    "Scripts/semantic/Analyzer.csproj.txt": {
+      "policy": "managed",
+      "sha256": "68592a256189c9f7accb5429a8b0c5615b50151ae572d38cb48577dfdb47a552"
+    },
+    "Scripts/semantic/Program.cs.txt": {
+      "policy": "managed",
+      "sha256": "9f6e0f64dedaa4631a70b1605625a6e42780648a445a16256842fe861307a3b2"
     }
   }
 }

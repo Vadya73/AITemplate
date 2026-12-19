@@ -18,6 +18,11 @@ Review executable project commands before first use. Never put secrets in config
 | verify full | Include fast, full and enabled tooling tests |
 | verify affected --path src/file.py | Select applicable fast steps. Repeat --path for every affected file |
 
+## Optional tools
+
+See [code analysis](ANALYSIS.md) for semantic setup, symbol, references, callers, implementations, impact --semantic, architecture, cache status and cache clear.
+See [evaluation](EVALUATION.md) for benchmarks and reports.
+
 ## Search
 
 Context and impact read local indexes without opening source files. Use `--limit 6 --budget 1500` to tune output.

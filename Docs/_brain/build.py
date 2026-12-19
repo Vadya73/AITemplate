@@ -109,7 +109,7 @@ def _links_to_ids(doc, by_path):
     return found
 
 
-def outputs(cfg, docs):
+def outputs(cfg, docs, cache=False):
     registry_dir = str(BRAIN_DIR / "registries")
     status = fingerprints.scan(docs, REPO_ROOT)
     result = {Path(doc["path"]): frontmatter.dump(doc["meta"]) + "\n" + doc["body"] for doc in docs}
@@ -128,7 +128,7 @@ def outputs(cfg, docs):
     result[BRAIN_DIR / "registries" / "Coverage.md"] = coverage.render(docs, coverage.scan(docs, REPO_ROOT, cfg), registry_dir, render.link)
     result[BRAIN_DIR / "DATA.md"] = render.data_map(cfg)
     roots = (cfg.get("symbols_index") or {}).get("roots", [])
-    result[BRAIN_DIR / "index" / "symbols.tsv"] = symbols.render(symbols.scan(str(DOCS_DIR), roots))
+    result[BRAIN_DIR / "index" / "symbols.tsv"] = symbols.render(symbols.scan(str(DOCS_DIR), roots, cache=cache))
     records = []
     for doc in sorted(docs, key=lambda d: d["rel"]):
         meta = doc["meta"]
@@ -148,7 +148,7 @@ def main():
     try:
         cfg = config()
         docs = collect(cfg)
-        planned = outputs(cfg, docs)
+        planned = outputs(cfg, docs, cache=not args.check)
         broken = links.check(str(DOCS_DIR), planned)
         if broken:
             for source, target in broken:

@@ -167,7 +167,7 @@ class ToolTests(Fixture):
         self.refresh("2.0.0")
         from agentlib.evals import prepare, score
         output = Path(self.temp.name) / "evaluation"
-        self.assertEqual(prepare(self.root, output, "baseline", "fixture-model"), 8)
+        self.assertEqual(prepare(self.root, output, "baseline", "fixture-model"), 25)
         fix = output / "minimal-fix"
         self.assertFalse(score(self.root, fix)["checks"]["document"])
         workspace = fix / "workspace"

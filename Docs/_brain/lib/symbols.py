@@ -1,6 +1,11 @@
+import hashlib
+import json
 import os
 import re
+import tempfile
+from pathlib import Path
 
+PARSER_HASH = hashlib.sha256(Path(__file__).read_bytes()).digest()
 TYPE_RE = re.compile(
     r"^\s*(?:\[[^\]]*\]\s*)*(?:(?:public|private|protected|internal|static|sealed|abstract|"
     r"partial|readonly|unsafe)\s+)*(class|struct|interface|enum|record)\s+(\w+)")
@@ -20,7 +25,7 @@ NOISE = {"Start", "Update", "Awake", "OnEnable", "OnDisable", "OnDestroy", "Fixe
          "ToString", "Equals", "GetHashCode", "Dispose", "OnPointerClick", "OnPointerEnter",
          "OnPointerExit", "OnBeforeSerialize", "OnAfterDeserialize", "if", "for", "foreach",
          "while", "switch", "catch", "using", "lock", "return", "get", "set", "new"}
-SKIP_DIRS = {"bin", "obj", "Generated", ".git", "Library", "Temp", "node_modules", ".venv", "__pycache__"}
+SKIP_DIRS = {"bin", "obj", "Generated", ".git", "Library", "Temp", "Logs", "node_modules", ".venv", "__pycache__"}
 
 
 def _depth_delta(line):
@@ -28,13 +33,9 @@ def _depth_delta(line):
     return clean.count("{") - clean.count("}")
 
 
-def _scan_file(path, rel):
+def _scan_file(path, rel, data=None):
     rows, stack, depth, block, pending = [], [], 0, False, None
-    try:
-        with open(path, encoding="utf-8-sig", errors="ignore") as handle:
-            text = handle.read()
-    except OSError:
-        return rows
+    text = (data if data is not None else Path(path).read_bytes()).decode("utf-8-sig", "ignore")
     for no, line in enumerate(text.splitlines(), 1):
         if block:
             block = "*/" not in line
@@ -70,21 +71,73 @@ def _scan_file(path, rel):
     return rows
 
 
-def scan(docs_dir, roots):
-    repo_root = os.path.dirname(docs_dir)
-    rows = []
+def cache_path(root):
+    key = hashlib.sha256(os.fsencode(Path(root).resolve())).hexdigest()
+    return Path.home() / ".cache/aitemplate" / key / "symbols.json"
+
+
+def read_cache(path):
+    try:
+        data = json.loads(path.read_bytes())
+        if isinstance(data, dict):
+            return data
+    except (OSError, ValueError):
+        pass
+    return {}
+
+
+def save_cache(path, data):
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+            temp = Path(handle.name)
+            handle.write(json.dumps(data, separators=(",", ":")).encode())
+        temp.replace(path)
+    except OSError:
+        pass  # Optional cache, including on read-only machines.
+
+
+def scan(docs_dir, roots, cache=False, stats=None):
+    root = Path(docs_dir).resolve().parent
+    path = cache_path(root)
+    previous = read_cache(path) if cache and roots else {}
+    current, rows = {}, []
+    reused = 0
     for entry in roots:
-        base = os.path.normpath(os.path.join(docs_dir, entry))
-        if not os.path.isdir(base):
-            continue
-        for dirpath, dirnames, filenames in os.walk(base):
-            dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
-            for name in sorted(filenames):
+        base = (Path(docs_dir) / entry).resolve()
+        if not base.is_relative_to(root):
+            raise ValueError("Symbol root outside project")
+        for folder, dirs, names in os.walk(base):
+            dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and
+                             not os.path.islink(os.path.join(folder, d)) and
+                             Path(folder, d).resolve().is_relative_to(root))
+            for name in sorted(names):
                 if not name.endswith(".cs") or name.endswith(".generated.cs"):
                     continue
-                full = os.path.join(dirpath, name)
-                rel = os.path.relpath(full, repo_root).replace(os.sep, "/")
-                rows += _scan_file(full, rel)
+                full = Path(folder, name)
+                rel = full.relative_to(root).as_posix()
+                if full.is_symlink() or rel in current:
+                    continue
+                data = full.read_bytes()
+                if not cache:
+                    rows.extend(_scan_file(full, rel, data))
+                    current[rel] = None
+                    continue
+                digest = hashlib.sha256(PARSER_HASH + data).hexdigest()
+                record = previous.get(rel)
+                if (isinstance(record, list) and len(record) == 2 and record[0] == digest
+                        and isinstance(record[1], list) and all(
+                            isinstance(r, list) and len(r) == 5 and r[3] == rel and type(r[4]) is int
+                            and all(isinstance(v, str) for v in r[:3]) for r in record[1])):
+                    reused += 1
+                else:
+                    record = [digest, _scan_file(full, rel, data)]
+                current[rel] = record
+                rows.extend(record[1])
+    if cache and roots and current != previous:
+        save_cache(path, current)
+    if stats is not None:
+        stats.update(files=len(current), reused=reused, parsed=len(current) - reused)
     return rows
 
 

@@ -1,0 +1,130 @@
+using Microsoft.Build.Locator;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.FindSymbols;
+using Microsoft.CodeAnalysis.MSBuild;
+using System.Text.Json;
+
+MSBuildLocator.RegisterDefaults();
+using var workspace = MSBuildWorkspace.Create();
+var root = Path.GetFullPath(args[0]);
+var project = args[1];
+var action = args[2];
+var query = args[3];
+var limit = int.Parse(args[4]);
+var solution = project.EndsWith(".csproj", StringComparison.OrdinalIgnoreCase)
+    ? (await workspace.OpenProjectAsync(project)).Solution
+    : await workspace.OpenSolutionAsync(project);
+var rows = new HashSet<string>();
+var warnings = new HashSet<string>();
+var compare = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+
+string Relative(string path) => Path.GetRelativePath(root, path).Replace('\\', '/');
+bool Included(string path) => !path.StartsWith("../") && !Path.IsPathRooted(path) &&
+    !path.Split('/').Any(s => s is "Library" or "Logs" or "Temp" or "obj" or "bin");
+string Label(ISymbol symbol) => symbol.ToDisplayString(SymbolDisplayFormat.CSharpErrorMessageFormat);
+void Add(string kind, ISymbol symbol, Location location)
+{
+    if (!location.IsInSource) return;
+    var span = location.GetLineSpan();
+    var path = Relative(span.Path);
+    if (Included(path))
+        rows.Add($"{kind} {path}:{span.StartLinePosition.Line + 1}:{span.StartLinePosition.Character + 1} {Label(symbol)}");
+}
+
+async Task References(ISymbol symbol)
+{
+    foreach (var group in await SymbolFinder.FindReferencesAsync(symbol, solution))
+        foreach (var hit in group.Locations)
+        {
+            Add("ref", group.Definition, hit.Location);
+            if (rows.Count > limit) return;
+        }
+}
+
+var docs = solution.Projects.SelectMany(p => p.Documents)
+    .Where(d => d.FilePath != null && Included(Relative(d.FilePath))).ToArray();
+if (!docs.Any()) throw new Exception("No source documents loaded");
+if (action is "impact" or "architecture")
+{
+    var rules = JsonDocument.Parse(Console.In.ReadToEnd()).RootElement;
+    bool Under(string path, string dir) => path.Equals(dir, compare) || path.StartsWith(dir + "/", compare);
+    var selected = docs.Where(d => Under(Relative(d.FilePath), query)).ToArray();
+    if (selected.Length == 0) throw new Exception("Source missing from workspace");
+    foreach (var doc in selected)
+    {
+        var model = await doc.GetSemanticModelAsync();
+        var tree = await doc.GetSyntaxRootAsync();
+        if (model == null || tree == null) throw new Exception("No C# semantic model");
+        if (model.GetDiagnostics().Any(d => d.Severity == DiagnosticSeverity.Error))
+            warnings.Add("Compilation errors in selected files");
+        var from = Relative(doc.FilePath);
+        var seen = new HashSet<ISymbol>(SymbolEqualityComparer.Default);
+        foreach (var node in tree.DescendantNodes())
+        {
+            if (rows.Count > limit) break;
+            if (action == "impact" && node is MemberDeclarationSyntax or VariableDeclaratorSyntax)
+            {
+                var declared = model.GetDeclaredSymbol(node);
+                if (declared != null && declared is not INamespaceSymbol) await References(declared);
+            }
+            if (node is not SimpleNameSyntax name) continue;
+            var target = model.GetSymbolInfo(name).Symbol?.OriginalDefinition;
+            if (target == null || target is INamespaceSymbol || !seen.Add(target)) continue;
+            var source = await SymbolFinder.FindSourceDefinitionAsync(target, solution);
+            if (source == null) continue;
+            foreach (var loc in source.Locations.Where(l => l.IsInSource))
+            {
+                var to = Relative(loc.GetLineSpan().Path);
+                if (from == to || !Included(to)) continue;
+                if (action == "impact") Add("uses", source, loc);
+                else if (rules.EnumerateArray().Any(rule => Under(from, rule.GetProperty("from").GetString()) &&
+                    rule.GetProperty("forbid").EnumerateArray().Any(dir => Under(to, dir.GetString()))))
+                    Add("violation -> " + to, source, node.GetLocation());
+            }
+        }
+        if (rows.Count > limit) break;
+    }
+}
+else
+{
+    var candidates = new HashSet<ISymbol>(SymbolEqualityComparer.Default);
+    var parts = query.Split(':');
+    if (parts.Length == 3)
+    {
+        foreach (var doc in docs.Where(d => Relative(d.FilePath).Equals(parts[0], compare)))
+        {
+            var line = (await doc.GetTextAsync()).Lines[int.Parse(parts[1]) - 1];
+            var pos = line.Start + int.Parse(parts[2]) - 1;
+            if (pos < line.Start || pos >= line.End) throw new Exception("Invalid column");
+            var hit = await SymbolFinder.FindSymbolAtPositionAsync(doc, pos);
+            if (hit != null) candidates.Add(hit.OriginalDefinition);
+        }
+    }
+    else
+    {
+        var name = query.Split('(')[0].Split('.').Last();
+        foreach (var symbol in await SymbolFinder.FindSourceDeclarationsAsync(solution, name, false))
+        {
+            var label = Label(symbol);
+            var key = query.Contains('(') ? label : label.Split('(')[0];
+            if (key == query || key.EndsWith("." + query)) candidates.Add(symbol);
+        }
+    }
+    if (candidates.Count != 1) warnings.Add($"Found {candidates.Count} candidates. Use file:line:column");
+    foreach (var symbol in candidates)
+    {
+        foreach (var loc in symbol.Locations) Add("definition", symbol, loc);
+        if (candidates.Count != 1) continue;
+        if (action == "references") await References(symbol);
+        if (action == "callers")
+            foreach (var caller in await SymbolFinder.FindCallersAsync(symbol, solution))
+                foreach (var loc in caller.Locations) Add("caller", caller.CallingSymbol, loc);
+        if (action == "implementations")
+            foreach (var impl in await SymbolFinder.FindImplementationsAsync(symbol, solution))
+                foreach (var loc in impl.Locations) Add("implementation", impl, loc);
+    }
+}
+foreach (var diagnostic in workspace.Diagnostics)
+    warnings.Add(diagnostic.Message.Split('\n')[0]);
+Console.WriteLine(JsonSerializer.Serialize(new { peakBytes = System.Diagnostics.Process.GetCurrentProcess().PeakWorkingSet64, rows = rows.Order().Take(limit + 1), warnings = warnings.Take(3) }));

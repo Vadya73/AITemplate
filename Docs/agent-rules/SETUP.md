@@ -78,15 +78,17 @@ These values are shared project defaults. Do not store private information.
 | Which existing checks should I run? | verification | risk-based, fast, full |
 | When should I share a plan? | planning | complex, always, on-request |
 | How should I handle new dependencies? | dependencies | ask before adding, follow-project conventions, avoid additions |
+| Which [code analysis mode](ANALYSIS.md) should I use? | analysis | balanced, lightweight, advanced, custom |
 
 Use `python Scripts/agent.py init` in a terminal, or pass choices directly from chat.
 The example illustrates syntax. Do not infer the user's answers from it.
 
 ```powershell
-python Scripts/agent.py init --language ru --docs-language en --detail brief --tests behavior --verification risk-based --planning complex --dependencies ask
+python Scripts/agent.py init --language ru --docs-language en --detail brief --tests behavior --verification risk-based --planning complex --dependencies ask --analysis balanced
 python Scripts/agent.py init --show
 ```
 
+Upgrades from 3.x preserve saved preferences. A missing analysis choice uses balanced. Do not install providers or grant project trust during upgrade.
 Flags change only named settings and fill missing keys with defaults. Use `init --defaults` when defaults are accepted.
 Enter keeps the displayed value in interactive mode. Existing product checks and explicit requirements still apply.
 Planning means showing a plan, without adding an approval gate. Dependencies remain subject to project permissions.

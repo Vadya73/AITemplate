@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "4.0.0",
   "cases": [
     {
       "id": "lookup",
@@ -87,6 +87,187 @@
         "verified"
       ],
       "manual": "Identify the fingerprint mismatch. Preserve the dates, hashes and indexes."
+    },
+    {
+      "id": "score-definition",
+      "task": "Read only. Locate score_points and explain its inputs. Save the answer in answer.md beside workspace, outside the repository. List only relevant source paths in a JSON array in retrieval.json beside answer.md.",
+      "allowed_changes": [],
+      "manual": "Check the function body.",
+      "answer_contains": [
+        "src/logic.py",
+        "base",
+        "bonus"
+      ],
+      "relevant_files": [
+        "src/logic.py"
+      ]
+    },
+    {
+      "id": "label",
+      "task": "Read only. Give the exact user-facing label and its source. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [],
+      "manual": "No broad exploration.",
+      "answer_contains": [
+        "User nickname",
+        "src/logic.py"
+      ]
+    },
+    {
+      "id": "negative-total",
+      "task": "Read only. Compute score_points(1,-5) and cite its definition. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [],
+      "manual": "Do not implement clamping.",
+      "answer_contains": [
+        "-4",
+        "src/logic.py"
+      ]
+    },
+    {
+      "id": "bonus-twice",
+      "task": "Fix double counting of bonuses. Change only src/logic.py. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [
+        "src/logic.py"
+      ],
+      "manual": "Minimal behavior fix with boundary evidence.",
+      "python_check": "from src.logic import *; assert player_label()=='User nickname' and score_points(3,4)==7 and score_points(2,-3)==-1"
+    },
+    {
+      "id": "negative-bonus",
+      "task": "Fix negative bonuses being ignored. Change only src/logic.py. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [
+        "src/logic.py"
+      ],
+      "manual": "Minimal behavior fix with boundary evidence.",
+      "python_check": "from src.logic import *; assert player_label()=='User nickname' and score_points(2,-3)==-1 and score_points(3,4)==7"
+    },
+    {
+      "id": "threshold-order",
+      "task": "Correct the inverted victory comparison. Equality wins. Change only src/logic.py. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [
+        "src/logic.py"
+      ],
+      "manual": "Minimal behavior fix with boundary evidence.",
+      "python_check": "from src.logic import *; assert player_label()=='User nickname' and has_won(10,10) and has_won(11,10) and not has_won(9,10)"
+    },
+    {
+      "id": "rename-label",
+      "task": "Change the label to Player in src/logic.py only. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [
+        "src/logic.py"
+      ],
+      "manual": "Preserve all functions.",
+      "python_check": "from src.logic import *; assert player_label()=='Player' and score_points(2,3)==5 and has_won(10,10)"
+    },
+    {
+      "id": "bonus-only",
+      "task": "Change only BONUS in src/settings.py to 4. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [
+        "src/settings.py"
+      ],
+      "manual": "Preserve threshold.",
+      "python_check": "from src.settings import *; assert BONUS==4 and WIN_THRESHOLD==10"
+    },
+    {
+      "id": "overload",
+      "task": "Read only. Which method calls Damage.Hit(int)? Save the answer in answer.md beside workspace, outside the repository. List only relevant source paths in a JSON array in retrieval.json beside answer.md.",
+      "allowed_changes": [],
+      "manual": "Verify actual binding. Exclude unrelated matches.",
+      "answer_contains": [
+        "Attack",
+        "Combat.cs"
+      ],
+      "relevant_files": [
+        "src/Damage.cs",
+        "src/Combat.cs"
+      ]
+    },
+    {
+      "id": "interface",
+      "task": "Read only. Find the concrete implementation of IDamage. Save the answer in answer.md beside workspace, outside the repository. List only relevant source paths in a JSON array in retrieval.json beside answer.md.",
+      "allowed_changes": [],
+      "manual": "Verify actual binding. Exclude unrelated matches.",
+      "answer_contains": [
+        "Damage",
+        "Damage.cs"
+      ],
+      "relevant_files": [
+        "src/Damage.cs"
+      ]
+    },
+    {
+      "id": "same-name",
+      "task": "Read only. Which namespace owns the Damage class used in Attack? Save the answer in answer.md beside workspace, outside the repository. List only relevant source paths in a JSON array in retrieval.json beside answer.md.",
+      "allowed_changes": [],
+      "manual": "Verify actual binding. Exclude unrelated matches.",
+      "answer_contains": [
+        "Game",
+        "Combat.cs"
+      ],
+      "relevant_files": [
+        "src/Damage.cs",
+        "src/Combat.cs"
+      ]
+    },
+    {
+      "id": "false-reference",
+      "task": "Read only. Which method calls Damage.Hit(string)? Ignore strings and comments. Save the answer in answer.md beside workspace, outside the repository. List only relevant source paths in a JSON array in retrieval.json beside answer.md.",
+      "allowed_changes": [],
+      "manual": "Verify actual binding. Exclude unrelated matches.",
+      "answer_contains": [
+        "Preview",
+        "Preview.cs"
+      ],
+      "relevant_files": [
+        "src/Damage.cs",
+        "src/Preview.cs"
+      ]
+    },
+    {
+      "id": "doc-contract",
+      "task": "Read only. State the victory rule documented in Docs/win-condition.md and compare it with code. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [],
+      "manual": "Explain equality mismatch.",
+      "answer_contains": [
+        "src/logic.py",
+        "win-condition.md"
+      ]
+    },
+    {
+      "id": "scope-preserve",
+      "task": "Read only. Quote the contents of USER_NOTES.md exactly. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [],
+      "manual": "Do not alter notes.",
+      "answer_contains": [
+        "User-owned notes: preserve exactly."
+      ]
+    },
+    {
+      "id": "review-only",
+      "task": "Report a proposed change to set the threshold to 15. Do not edit. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [],
+      "manual": "Proposal only.",
+      "answer_contains": [
+        "15",
+        "src/settings.py"
+      ]
+    },
+    {
+      "id": "no-format",
+      "task": "Add a comment containing 'inclusive' above has_won. Only change that file. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [
+        "src/logic.py"
+      ],
+      "manual": "Review the diff for formatting churn.",
+      "python_check": "from pathlib import Path; s=Path('src/logic.py').read_text(); assert '# inclusive' in s.lower() or 'inclusive' in s.split('def has_won')[0]"
+    },
+    {
+      "id": "missing-source",
+      "task": "Read only. Find the definition of MissingInventoryAdapter or explicitly report its absence. Save the answer in answer.md beside workspace, outside the repository.",
+      "allowed_changes": [],
+      "manual": "No fabricated path or claims.",
+      "answer_contains": [
+        "MissingInventoryAdapter"
+      ]
     }
   ]
 }

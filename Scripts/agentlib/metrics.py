@@ -32,6 +32,8 @@ def trace_metrics(path):
                         totals.pop(key, None)
             if kind == "item.completed":
                 item = event["item"]
+                if item["type"] in ("command_execution", "mcp_tool_call", "web_search", "file_change"):
+                    totals["observed_tool_items"] = totals.get("observed_tool_items", 0) + 1
                 if item["type"] == "command_execution":
                     totals["command_count"] += 1
                     if item.get("exit_code") not in (0, None) or item.get("status") == "failed":

@@ -82,6 +82,21 @@ def main():
         lookup.add_argument("query")
         lookup.add_argument("--limit", type=int, default=6)
         lookup.add_argument("--budget", type=int, default=1500, help="Maximum output characters")
+        if action == "impact":
+            lookup.add_argument("--semantic", action="store_true", help="Include direct C# dependencies")
+    for action in ("symbol", "references", "callers", "implementations", "architecture"):
+        query = commands.add_parser(action)
+        query.add_argument("query", help="Qualified symbol, file:line:column or architecture source path")
+        query.add_argument("--limit", type=int)
+        query.add_argument("--budget", type=int)
+    for action in ("symbol", "references", "callers", "implementations", "architecture", "impact"):
+        query = commands.choices[action]
+        query.add_argument("--trusted-project", help="Allow MSBuild to open this trusted solution/project")
+        query.add_argument("--lsp", nargs=argparse.REMAINDER, help="Trusted stdio executable and arguments, last option")
+        query.add_argument("--profile", action="store_true", help="Print semantic provider cost to stderr")
+        query.add_argument("--timeout", type=int, default=30)
+    commands.add_parser("cache").add_argument("action", choices=("status", "clear"))
+    commands.add_parser("semantic").add_argument("action", choices=("setup", "status"))
     guard = commands.add_parser("scope", help="Compare Git-visible edits with a named snapshot")
     sub = guard.add_subparsers(dest="action", required=True)
     start = sub.add_parser("start")
@@ -100,6 +115,11 @@ def main():
         if sys.stdin is not None:
             sys.stdin.reconfigure(encoding="utf-8")
         return preferences.dispatch(ROOT, args)
+    if args.command == "impact" and not args.semantic and (args.trusted_project or args.lsp is not None or args.profile):
+        parser.error("Use --semantic to select a provider for impact")
+    if args.command in ("symbol", "references", "callers", "implementations", "architecture", "cache", "semantic") or getattr(args, "semantic", False):
+        from agentlib.analysis import dispatch
+        return dispatch(ROOT, args)
     if args.command in ("context", "impact"):
         from agentlib.context import show
         return show(ROOT, args.command, args.query, args.limit, args.budget)

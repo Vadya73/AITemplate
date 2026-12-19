@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net$([System.Version]::Parse('$(NETCoreSdkVersion)').Major).0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <FormatDir>$(MSBuildToolsPath)/DotnetTools/dotnet-format</FormatDir>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(FormatDir)/Microsoft.CodeAnalysis*.dll;$(FormatDir)/Microsoft.DiaSymReader.dll;$(FormatDir)/Microsoft.Extensions*.dll" />
+    <Reference Include="$(FormatDir)/System.Composition*.dll" />
+    <Reference Include="$(FormatDir)/BuildHost-netcore/Microsoft.Build.Locator.dll" />
+    <Content Include="$(FormatDir)/BuildHost-netcore/**/*" Link="BuildHost-netcore/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

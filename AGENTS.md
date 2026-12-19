@@ -16,6 +16,7 @@ Respect existing document languages. Preferences never authorize destructive act
 
 Follow applicable nested rules. For lookups confirm the definition and, if ambiguous, its usage. Cite the file and line.
 For local fixes check nearby contracts and tests. Expand only to resolve specific unknowns. Skip incidental fixes and formatting.
+Reuse unchanged evidence. Stop when the task is supported. Dependencies never extend edit permission.
 
 | Task | Start here |
 |---|---|
@@ -23,6 +24,7 @@ For local fixes check nearby contracts and tests. Expand only to resolve specifi
 | Commands, boundaries, exceptions | [Project profile](Docs/agent-rules/PROJECT.md) |
 | Unknown area | `python Scripts/agent.py context "topic"` or [index](Docs/INDEX.md). Verify hints in source |
 | Unknown code name | [Glossary](Docs/_brain/glossary.md), targeted rg, IDE or [C# symbols](Docs/_brain/index/symbols.tsv) |
+| Ambiguous symbols, callers or boundary changes | Prefer trusted IDE or Serena navigation. See [analysis modes and limits](Docs/agent-rules/ANALYSIS.md) before external tools |
 | C# or Unity | [C#](Docs/agent-rules/CSHARP.md), [Unity](Docs/agent-rules/UNITY.md), unity-validation skill for Editor checks |
 | Changed documented contract | [Workflow](Docs/agent-rules/WORKFLOW.md), document-system skill |
 | Resume unfinished work | [Handoff](Docs/Memory/HANDOFF.md) |

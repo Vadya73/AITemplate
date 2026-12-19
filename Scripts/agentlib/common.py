@@ -41,6 +41,21 @@ def load(root):
                 if not isinstance(step["paths"], list) or not step["paths"]:
                     raise ValueError("paths must be a non-empty list")
                 step["paths"] = [project_path(p) for p in step["paths"]]
+    options = config.get("analysis", {})
+    if not isinstance(options, dict):
+        raise ValueError("analysis must be an object")
+    for field, low, high in (("budget", 64, 50000), ("max_results", 1, 100)):
+        value = options.get(field, low)
+        if type(value) is not int or not low <= value <= high:
+            raise ValueError(f"analysis.{field} must be {low}..{high}")
+    architecture = config.get("architecture", {})
+    if not isinstance(architecture, dict) or not isinstance(architecture.get("rules", []), list):
+        raise ValueError("Expected architecture.rules array")
+    for rule in architecture.get("rules", []):
+        if not isinstance(rule, dict) or not isinstance(rule.get("forbid"), list) or not rule["forbid"]:
+            raise ValueError("Each rule needs from and a nonempty forbid list")
+        rule["from"] = project_path(rule.get("from"))
+        rule["forbid"] = [project_path(p) for p in rule["forbid"]]
     hook = config.get("hook", {})
     if hook.get("mode", "check") not in ("off", "check"):
         raise ValueError("hook.mode must be off or check. Run sync explicitly")

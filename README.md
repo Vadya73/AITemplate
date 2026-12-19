@@ -23,6 +23,19 @@ Suppose you ask an agent to fix a rounding error at checkout. In a project with 
 
 The [Second Brain](Docs/_brain/README.md) indexes Markdown, a glossary and optional C# symbols locally. It flags pages for review when their linked source files change. No hosted index or MCP server is required.
 
+## Code analysis
+
+Use the built-in index for quick lookups. For overloaded methods, interface implementations and dependency checks, [enable Roslyn or connect an existing language server](Docs/agent-rules/ANALYSIS.md). Semantic tools run on demand. Normal setup requires no .NET SDK.
+
+| Question | Tool |
+| --- | --- |
+| Who calls this overload? | `callers` |
+| Which classes implement this interface? | `implementations` |
+| What depends on this file? | `impact --semantic` |
+| Does the UI reference a forbidden module? | `architecture` |
+
+[Local performance measurements](BENCHMARKS.md) cover CLI latency, incremental indexing and Roslyn startup.
+
 ## Quick start
 
 You need **Python 3.10+** and an existing project. Clone AITemplate **beside** your project. Replace `MyApp` below with your project's folder name.
@@ -75,6 +88,7 @@ Run `python Scripts/agent.py init` in your project to change preferences, or `in
 | Writing tests | When behavior changes, when useful or only on request |
 | Running checks | Based on risk, fast or full |
 | New dependencies | Ask first, follow project conventions or avoid additions |
+| Code analysis | Lightweight, balanced (default), advanced or custom |
 
 These choices are shared through `.agent/preferences.json`. Existing project requirements still apply.
 
@@ -97,7 +111,7 @@ For [conflicting edits](Docs/agent-rules/SETUP.md#upgrade-a-recorded-installatio
 
 - [Agent rules](AGENTS.md) and [Claude Code integration](CLAUDE.md)
 - [Scope checks](Docs/agent-rules/OPERATIONS.md#scope) for spotting edits outside the task
-- [Agent evaluation](Docs/agent-rules/EVALUATION.md) with eight scenarios and Codex token metrics
+- [Agent evaluation](Docs/agent-rules/EVALUATION.md) with 25 scenarios, benchmarks and Codex token metrics
 - [C# conventions](Docs/agent-rules/CSHARP.md) and [Unity Editor workflow](Docs/agent-rules/UNITY.md)
 
 <details>
@@ -107,7 +121,7 @@ Run these commands only in the template source. Replace the version with the int
 
 ```sh
 python Scripts/agent.py sync
-python Scripts/refresh_manifest.py --version 3.1.0
+python Scripts/refresh_manifest.py --version 4.0.0
 python Scripts/agent.py verify full
 ```
 

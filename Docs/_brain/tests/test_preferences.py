@@ -18,19 +18,19 @@ class PreferenceTests(Fixture):
         return json.loads(self.path.read_text(encoding="utf-8"))
 
     def test_russian_immediately_changes_all_remaining_prompts(self):
-        output = self.cli(input="2\n1\n3\n3\n2\n1\n3\n")
+        output = self.cli(input="2\n1\n3\n3\n2\n1\n3\n2\n")
         rest = output.split("3. Other / Другой", 1)[1]
         for phrase in ("документацию", "подробно", "тесты", "проверки", "план", "зависимостями", "сохранены"):
             self.assertIn(phrase, rest)
         self.assertNotRegex(rest.split(".agent/")[0], "[A-Za-z]")
         self.assertEqual(self.saved(), dict(language="ru", docs_language="en", detail="detailed",
                                             tests="on-request", verification="fast", planning="complex",
-                                            dependencies="avoid"))
+                                            dependencies="avoid", analysis="balanced"))
 
     def test_english_and_partial_changes(self):
         self.cli("--show")
         self.assertFalse(self.path.exists())
-        output = self.cli(input="1\n2\n" + "\n" * 5)
+        output = self.cli(input="1\n2\n" + "\n" * 6)
         self.assertIn("When should I add", output)
         self.assertEqual(self.saved()["docs_language"], "ru")
         self.cli("--tests", "on-request")
@@ -44,7 +44,7 @@ class PreferenceTests(Fixture):
     def test_custom_language_and_cancel(self):
         self.cli(input="2\n", expected=1)
         self.assertFalse(self.path.exists())
-        self.cli(input="3\nEspañol\n3\n日本語\n" + "\n" * 5)
+        self.cli(input="3\nEspañol\n3\n日本語\n" + "\n" * 6)
         self.assertEqual(self.saved()["language"], "Español")
         self.assertEqual(self.saved()["docs_language"], "日本語")
         self.cli("--language", "Русский")
@@ -66,11 +66,11 @@ class PreferenceTests(Fixture):
         preview = self.run_python(*command, "--dry-run", input="")
         self.assertNotIn("Reply language", preview)
         self.assertEqual(list(target.iterdir()), [])
-        output = self.run_python(*command, input="Русский\n" + "\n" * 6)
+        output = self.run_python(*command, input="Русский\n" + "\n" * 7)
         self.assertIn("Когда писать", output)
         path = target / ".agent/preferences.json"
         self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["language"], "ru")
         original = path.read_bytes()
-        update = self.run_python(*command, "--update", input="1\n" + "\n" * 6)
+        update = self.run_python(*command, "--update", input="1\n" + "\n" * 7)
         self.assertNotIn("Reply language", update)
         self.assertEqual(original, path.read_bytes())

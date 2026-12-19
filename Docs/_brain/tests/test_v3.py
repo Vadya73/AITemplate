@@ -111,7 +111,7 @@ class WorkflowTests(Fixture):
                   {"type": "turn.completed", "usage": {"input_tokens": 8}}]
         trace.write_text("\n".join(map(json.dumps, events)), encoding="utf-8")
         result = self.run_python("Scripts/eval_agents.py", "metrics", str(trace))
-        self.assertEqual(json.loads(result), {"command_count": 1, "failed_commands": 1,
+        self.assertEqual(json.loads(result), {"command_count": 1, "failed_commands": 1, "observed_tool_items": 1,
                                               "turn_count": 2, "input_tokens": 18})
         trace.write_text('{"type":"turn.started"}', encoding="utf-8")
         self.run_python("Scripts/eval_agents.py", "metrics", str(trace), expected=1)

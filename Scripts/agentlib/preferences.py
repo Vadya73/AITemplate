@@ -15,10 +15,12 @@ QUESTIONS = {
     "verification": ("Which checks should normally run after changes?", "risk-based", ("risk-based", "fast", "full")),
     "planning": ("When should the agent share a plan?", "complex", ("complex", "always", "on-request")),
     "dependencies": ("How should new dependencies be handled?", "ask", ("ask", "follow-project", "avoid")),
+    "analysis": ("Code analysis mode", "balanced", ("lightweight", "balanced", "advanced", "custom")),
 }
 
 
 PROMPTS = {
+    "analysis": ("Code analysis mode", "Как анализировать код?"),
     "language": ("Reply language", "На каком языке со мной общаться?"),
     "docs_language": ("Language for new project docs", "На каком языке писать новую документацию проекта?"),
     "detail": ("Reply detail", "Насколько подробно отвечать?"),
@@ -28,6 +30,8 @@ PROMPTS = {
     "dependencies": ("How should I handle new dependencies?", "Как поступать с новыми зависимостями?"),
 }
 LABELS = {
+    "lightweight": ("Lightweight", "Базовый"), "balanced": ("Balanced", "Сбалансированный"),
+    "advanced": ("Advanced", "Расширенный"), "custom": ("Custom", "Свой вариант"),
     "en": ("English", "Английский"), "ru": ("Russian", "Русский"), "other": ("Other", "Другой"),
     "brief": ("Brief", "Кратко"), "standard": ("Standard", "Обычно"), "detailed": ("Detailed", "Подробно"),
     "behavior": ("When behavior changes", "При изменении поведения"),
